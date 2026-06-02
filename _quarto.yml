@@ -1,0 +1,34 @@
+project:
+  type: book
+  output-dir: docs
+
+book:
+  title: "Introduction to R and RStudio"
+  subtitle: "A gentle introduction"
+  author: 
+    - name: "Erlend B. Nilsen"
+      orcid: 0000-0002-5119-8331
+    - name: "Sam Steyaert"
+    - name: "Michael A. Patten"
+  repo-url: https://github.com/ErlendNilsen/PopEcology_NordUni_booklet
+  repo-branch: main
+  repo-actions: [edit, issue]
+  sharing: [facebook, twitter]
+  downloads: [epub, pdf]
+  cover-image: RStudio.png
+  
+  chapters:
+    - index.qmd
+    - Getting_Started2_R.qmd
+    - Using_Quarto2.qmd
+
+
+format:
+  html:
+    theme: cosmo
+  pdf: default
+    
+
+editor: visual
+
+author-meta: "Erlend B. Nilsen, Nord University"

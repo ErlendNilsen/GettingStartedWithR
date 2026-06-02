@@ -1,0 +1,173 @@
+---
+title: "Reproducible science using Quarto"
+author: Erlend B. Nilsen
+date: 08.04.2026
+format: 
+  html:
+    toc: false
+    toc-location: body
+    toc-title: Contents
+    # section numbering
+    number-sections: false
+    number-depth: 4
+editor: visual
+bibliography: bib_example.bib
+csl: example.csl
+---
+
+## Using Quarto for reproducible science in RStudio {#sec-quarto-for-reproducible-science}
+
+```{r}
+#| echo: false
+
+knitr::opts_chunk$set(echo = TRUE)
+
+```
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+It is very useful to use a Quarto-document as a basis for your project rather than a R-script file. In addition to executable R-code, the document can contain text, figures, pictures, tables and even citations.
+
+For your thesis work, or in later projects, learning Quarto can be very useful and help you making your work transparent and reproducible. And you can choose your level of engagement: You can use it almost like a regular R-script file but with some additional possibility to add comments and text in various formats, or you can write your entire thesis based on Quarto implemented in R-Studio!
+
+This document just contain a very brief introduction to Quarto. But should you choose to use if for your projects, there are a range of very good open access sources that can serve as additional sources. These include the official getting started with quarto-guide ([here](https://quarto.org/docs/get-started/hello/rstudio.html)) . In addition, [bioCEED](https://bioceed.w.uib.no/) (a Centre of Excellence in Biology Education, hosted by the University in Bergen) has a great resource that will help you learn enough to write your thesis in quarto ([here](https://biostats-r.github.io/biostats/quarto/)).
+
+::: callout-note
+## How does Quarto help you make your project reproducible?
+
+Of course, using Quarto does not guarantee that your project is reproducible, but it can be a helpful tool if you are using R or other scripting tools to analyse and visualize your data. Using script (commands, code) rather than "point-and-click" software makes is much easier to redo your analyses (either by yourself in the future, or by others). Wrapping it in a Quarto document make the whole project much more accessible as you can include text and comments together with your code. And if you write your complete thesis (or just Methods and Results sections) in Quarto, you can ensure that all results and outputs are always based on the latest version of data and code. A common reason for errors in thesis (and published papers as well) is due to mistakes that can happen when you cut-and-paste" from the R-output to your word document. This is also discussed in [Perkel 2022](https://www.nature.com/articles/d41586-022-00563-z).
+:::
+
+## Getting started with Quarto
+
+It is easy to get started using Quarto from RStudio. The first thing you should do after starting RStudio is to open a fresh Quarto document. To do so, select `File -> New file -> Quarto document` from the menu line. You will then be prompted through a set of choices. Typically, you would be asked to define a title, an author and output format. The title will appear at the top of your document, and later when you render to the chosen output format it will also appear at the top of the output (rendered) document, together with the author and other metadata. In the base installation, you will be asked to chose among "pdf", "word" or "html" output formats. We will here start with "html", but it is easy to change this later. Note that some packages works best with certain output formats, and that some additional formatting might be needed when switching between output formats.
+
+![](images/clipboard-2377485790.png){width="489"}
+
+One this has been done, you are read to start creating your Quarto document. Note that the file is not yet saved, and this might be a good moment to save the file (just save it like you save a regular script file in RStudio, with the file extention .qmd). If you do not save the file now, you will also be asked to save your file the first time you try to render the file.
+
+## Rendering the document or just running R-code
+
+If you work in the visual editor, the easiest way to insert R-code (or other code languages) is to select `Insert -> Executable Cell` from the menu line. You can also use `Ctrl+Alt+I` as a short cut. Once you have done that a new empty code block will appear (the chunk below is a picture, not a real code chunk).
+
+![](images/clipboard-3769013781.png)
+
+In the code block, you can add any R-code you like just like in a normal script file. By clicking on the "play" button at the upper right corner you can run the code. You can also run the code by selecting the part of the code you would like to run just like you do in a script file. When you work on your analyses and figures, this will be the typical way of working with the code. The output will then appear in a box just below the code chunk.
+
+### Rendering the document
+
+If you want to render the document you click the Render button at the menu line.
+
+![](images/clipboard-2655776625.png)
+
+Rendering the document in this context means to "run" the entire document, execute any embedded code, and produce an output in the selected format including output from the code, text and any other output you have made.
+
+You can add option to the the code chunk to control how the output will look. You do that by adding options, as shown below:
+
+![](images/Skjermbilde%202023-10-26%20083928.png)
+
+```{r }
+#| echo: false
+#| eval: false
+2 * 2
+```
+
+The `echo: false` option disables the printing of code (only output is displayed). This is useful if you want to produce a document that you want to share with others that might not be interested in seeing your code.
+
+## Displaying the results in tables and text
+
+Once you have done some analyses and have some results or numbers, you can present those in the text or in tables. For this part, we first need to load the `tidyverse` package. This package (or collection of packages) is very useful, so you should make sure you have that downloaded and installed.
+
+### Creating some fake data
+
+For the examples below, we will create some fake data that will be used in some simple analyses and visualizations. Lets assume we have measured the age and length of some fish that we have collected as part of a larger survey. First we can create the data and have a look at them. Using the `knitr::kable` function will make it look nicer in the html output document, but is not needed if you want to inspect the data inside R-Studio. Also, if you render to word, it will not work.
+
+```{r}
+#| warning: false
+#| message: false
+library(tidyverse)
+
+set.seed(234)
+
+Fake_data <- tibble(length = rnorm(10, mean=10, sd=2), 
+                    age = rpois(10, 10))
+
+# Fake_data
+knitr::kable(Fake_data)
+
+```
+
+::: callout-note
+## Note about the data we just created
+
+Note that the results might change each time we create a new fake data set, because they are generated using a random number generator drawing from a normal distribution. We can avoid this by "setting the seed" (`set.seed(467)`) in the code chunk above. You can put any number you like in the set.seed function. Whether you want it to generate the same result or not each time you run the code depends on the situation. If you a hash-tag in front of `set.seed()`, so that it will be included when you execute the code.
+:::
+
+### A minimal analysis example
+
+Lets say we want to see if there is a relationship between age and length of the fish. We can in this case do this (under some assumptions) using a linear model (using the `lm` function that is included in the base installation of R) and look at the summary of the model.
+
+```{r}
+
+M1 <- lm(length~age, data=Fake_data)
+summary(M1)
+
+```
+
+### Creating tables for your output
+
+If we render the document like this, the result will be visible in the output document, but not in a very nice format. There are many ways you can create nice tables in Quarto. Here is just one example based on the `gtsummary` package.
+
+**Table 1:** Summary of results
+
+```{r}
+#| warning: false
+#| message: false
+
+library(gtsummary)
+tbl_regression(M1)
+```
+
+### Inline code
+
+In addition to presenting the output in tables or other output objects, it is also possible to present relevant information directly in the text. To do so, you can use what we call *`inline code`*. For instance you might want to calculate 2 + 2 and display the results in the text. You can do that by typing that 2 + 2 equals `r 2+2`. A more relevant example might be that you in your methods section want to present the sample size for your study. Based on our fake data set (`Fake_data` created above), we can say that our sample size is n=`r dim(Fake_data)[1]`.
+
+## Figures and illustrations
+
+Usually, we also want to present our results in figures and other illustrations. Again we can use our fake data set `Fake_data` as a basis for our example. Using the `ggplot2` package (which is included in `tidyverse` collection), we can make a simple plot and embed that in our document (@fig-fake).
+
+```{r fig-fake}
+#| warning: false
+#| message: false
+#| fig-cap: "This figure is embedded in the quarto document"
+
+p1 <- ggplot(data=Fake_data, aes(x=age, y=length))+
+    geom_smooth(colour = "pink", fill = "pink", alpha=0.2, linewidth=2, method = "lm") +
+    geom_point(size=3, alpha = 0.4, colour = "darkred") +
+    theme_minimal() +
+    theme(text = element_text(size=17))
+
+p1
+```
+
+## Working with the output format and layout using the YAML section
+
+The section at the top of the document - between the two sets of three dotted lines (---) is the YAML section. YAML is metadata for the document, and describe basic properties like output format (e.g. pdf, html or docx), the title of the document and other features. If you want, you can add many options to the YAML section, in order to style and format the document the way you want. For our use in this class, we will only specify output format, author, date and point to the bibliography file. There are many other options that you can explore, to be able to format the document the way you would like.
+
+## Citations
+
+If you want to use Quarto for writing your thesis, you should know how to insert citations into the document. You can easily do so using tools from the menu line, almost like in a word document. The references should be stored in a bibliography file on the \*.bib format. In the YAML header (see section above in this document), you should point to the bibliography file using `bibliography: filename.bib` . In our case, the bibliography file is called `bib_example.bib` and is already included in the YAML at the start of the document.
+
+Ti include citations, use select `Insert -> Citation` from the menu line (or - use the shortcut `Ctr+Shift+F8).` When inserting a reference like this "*previous attempts to esimate the size of the fin whale population based on distance sampling [@moore2011] has shown that...*", it will appear in the text as a "normal" in-text citation. [@sollmann2015] In addition, the full reference will be listed in the Reference section at the end of the document.
+
+If you want your in-text references and/or reference list to appear in a specific format, you can specify the citation style using a \*csl file (csl is short for Citation Style Language). Many publishers and journals have their own style, and you can find and download additional styles [here](https://www.zotero.org/styles). To use the style, you should again point to the style-file in the YAML header. In our case this will be `csl:example.csl`
+
+## Pictures
+
+You can insert pictures in the text by clicking on the picture icon on the menu line in the visual editor, and select a picture from your files. There are several available options with respect to formatting the picture (size, alignment etc).
+
+![Fig 2: Golden eagle on a ptarmigan nest - from our field project on ptarmigan ecology in Lierne, Central Norway](images/Bilde1.jpg){fig-align="center"}
+
+## Working with the output format and layout
+
+The section at the top of the document - between the two sets of three dotted lines (---) is the YAML section. YAML is metadata for the document, and describe basic properties like output format (e.g. pdf, html or docx), the title of the document and other features. If you want, you can add many options to the YAML section, in order to style and format the document the way you want.

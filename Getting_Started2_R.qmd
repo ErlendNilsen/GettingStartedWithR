@@ -1,0 +1,321 @@
+# What is R?
+
+R is programming language and software environment that was initially developed for statistical computing and data visualization. It is open-source, meaning that source code is freely available and that the entire community can contribute with developing tools or applications, or with fixing bugs. Advancing from statistical computing, R has also proven its use as a GIS or remote sensing tool, as well as for many other applications such as processing of genetic data, providing appealing web applications (e.g interactive maps), etc. R is freely available and is one of the most important workhorses in data sciences. R is code based, and code is saved as 'scripts'. Combined with open data, such scripts facilitate collaboration, sharing or methods, and reproducible science.
+
+So yes, you are going to learn a new language. This can be a bit daunting in the beginning, but it opens world of tools and opportunities, and you will not longer rely on corporate software for that - how cool is that?
+
+# Installing R and the Rstudio interface
+
+R software if freely available at the [CRAN](https://cran.r-project.org/) website (the Comprehensive R Archive Network). Peak around at the website for a bit - you can see that it is available for various operation systems and has extensive documentation through the R homepage and journal. The R community has as of today (12 August 2026) produced no less than 22509 packages, each of them containing a variety of tools for specific purposes. For example the '[terra](https://cran.r-project.org/web/packages/terra/index.html)' package [@terra] is developed for spatial data analyzes. Again, each package is accompanied with lots of background information in the form of manuals and/or publications. But more about that later.
+
+R in itself is maybe the most user friendly software platform. In its basic form, it consists of an Editor, where you write your code, and a Console, where the code is executed (see below).
+
+![](images/clipboard-3980391794.png)
+
+To make R more user friendly, Rstudio was developed by Posit some time ago. Rstudio provides a user friendly and informative interface. It consist of an R editor (see below, top left), where you can open R scripts or other R related files (see for example the .qmd file in the editor for generating this tutorial :). You can see that the script is color coded, which makes the detection of code mistakes easier. The code is executed in the console (bottom left). All the data and generated objects (e.g. a regression model, a dataset) are shown in the 'environment' (top right panel). In this panel, you can also track the history of executed code. Finally, the bottom right panel shows the packages stored in your library (i.e. the packages installed on your machine) as well as generated plots. In this panel, you can also find the 'help' function. In short, it more user friendly and more informative than the R basic RGui. You can download R and Rstudio through the [Posit website](https://posit.co/download/rstudio-desktop/). To install it on your machine, first download and install R, after which you download and install Rstudio. After successfully installing both, you will find Rstudio under your applications.
+
+![](images/clipboard-377306973.png)
+
+# Using R through Rstudio
+
+R and Rstudio are readily installed at most machines at Nord University. Please type 'Rstudio' in the search tab of your machine and open the program. It automatically links to R, so there is no need to open R as well.
+
+We will start exploring R from a blank script:
+
+- File -\> New File -\> R script; or
+
+- ctrl + shift + N; or
+
+- click the upper left green/white cross icon and select new R script.
+
+A new blank untitledx.R file should open now in the editor. The name of the scripts is displayed in red, meaning that it has not been saved yet. After every script modification, the name of the script turns red - don't forget to save your code regularly. So.... where should we save it?
+
+You can save your R code, data, results, graphics and all that in any folder on your machine. The folder where you store all that is called your 'working directory'. For example, you can make a new folder directly on your machine (e.g. 'Getting Started in R'). Later on, you will see that you can easily also make folders directly from within R. Linking your R session to the correct directory is essential for loading data and saving it in the right place. There are several ways to do that, but for now you can use:
+
+- Session -\> Set Working Directory -\> Choose Directory... (and now navigate to your folder and click it)
+
+In the console, you will see that R has now used the 'setwd()' function (set working directory) to that specific folder. If you want to know which working directory you are currently working in, you can use the 'getwd()' function to verify or identify. You can copy/paste or type the code below in your editor and execute it (click in front of it or select a chunk of code and press ctrl + Enter). The path to the right folder will now show in your console. Now you can save your R script (File -\> 'save as' or click on the save icon) giving it an appropriate name (e.g. gettingstartedinR) and you will see that this file now appears on your designated folder. Any plot or data you save during this session will be stored in this particular folder. Now you can open the script by clicking on it in the folder, or from within Rstudio (File -\> Open File -\> navigate to your script).
+
+```{r}
+
+# Identify your working directory: 
+
+getwd()
+
+```
+
+In its simplest way, R can just be used as a calculator - type 4+5 in your R script, highlight it, and press 'ctrl + enter'. This will execute your code and show the result in the R console.
+
+```{r}
+
+4 + 5 
+
+```
+
+R is an object oriented language, meaning that you can generate objects which can contain values, chatracters, vectors, entire datasets, maps, etc. When you generate an object, it will show in your Rstudio environment.
+
+For example, we will generate the object 'Five' and it will just contain the number '5':
+
+```{r}
+
+Five <- 5 
+
+```
+
+Copy and paste the code above in your R script. To execute it, highlight it and click 'Run' or press 'ctrl + enter' to send it to the R console where it gets executed. Once executed, the object will show as a 'value' type of data in your environment. To call you object, to see whet it contains, you can type the object name in your scripts and execute it, again by higlighting it and pressing 'ctrl + enter'. This will 'print' the content of your object in the R console.
+
+```{r}
+
+Five 
+
+```
+
+What happens if you print 'five' instead? With no capital? Right, you will get an error message, as R is case sensitive! Obviously, R cannot find an nonexistent object... The error messages or warning messages you get in R sessions are actually extremely useful for debugging your code. Please read them and use the info you get to come to a solution. We can use the object names to do calculations with:
+
+```{r}
+
+2  * Five 
+
+```
+
+... or apply functions on objects:
+
+```{r}
+
+sqrt(Five) 
+
+```
+
+We will talk about functions and their use later. Lets first generate a few more 'vector' objects (a column of elements) and put those together in a 'dataframe' (i.e. a collection of vectors). Data frames are probably the most common type of datasets used in Biosciences. You can consider it as an excel sheet with a certain number of rows and columns of different data types.
+
+```{r}
+
+# First, we generate three vectors, containing the names of cities (characters), the human population size, and the municipality size (sq km). 
+
+cities <- c('Oslo', 'Trondheim', 'Levanger', 'Steinkjer', 'Alta')
+population <- c(724290, 216518, 20732, 24064, 8715)
+size <- c(454, 526, 645, 2122, 3849)
+
+# ... and print the vectors
+cities
+population
+size
+
+# we can use the data.frame() function to 'glue' the vector together in as a data frame object we call 'citydat'
+
+citydat <- data.frame(cities, population, size)
+
+# ... and print the dataframe: 
+
+citydat
+
+citydat[which(citydat$cities == max(citydat$population)), ] 
+
+
+```
+
+The chunck above - some things to learn from it. First, the '\#' is used for annotation, for explanation. Everything to the right of a '\#' sign is not considered as code. This helps to get inform the audience about the intention of the following operations. Secondly, the code is color coded with blue indicating numerics and dark greeks as characters or categorical data. Black is everything else, like object names and functions. The concatenate function c() is used to make individual vectors. Note that character vectors are green and in between '' sign within the function.
+
+If we want to refer to specific columns or field in our dataframe, we use the '\$' sign between the dataframe name and specific field. For example, asking for the poplation field out of the citydat dataframe, we can write:
+
+```{r}
+
+citydat$population
+
+```
+
+...or we can use the infividual field in a dataframe to make calcucations. Let's calculate population density in our five municipalities:
+
+```{r}
+
+citydat$population/citydat$size
+  
+```
+
+We can also add this directly in our dataframe by assigning it a logical fieldname:
+
+```{r}
+
+citydat$density <- citydat$population/citydat$size
+  
+# check
+
+citydat
+
+```
+
+# Functions and packages
+
+R is a function based language, and we can apply functions on objects. For example, we can ask the maximum value out of the population vector, or ask R to sort the cities alphabetically or in reverse order. Note that we can include arguments within functions to adjust how the functions perform.
+
+```{r}
+
+max(population)
+
+sort(cities)
+  
+sort(cities, decreasing = TRUE)
+
+```
+
+You can learn about each function by writing a '?' in front of it. This will show the required information in the 'help' pane of Rstudio. Please check out a few.
+
+```{r}
+
+?sum
+
+?data.frame
+  
+```
+
+Base R comes with a lot of useful default functions for data management, mathematics, graphics, and some basic statistics. Although those are extremely useful already, sometimes one needs some functions that do not come by default. In most cases, functions comes as a collection withing a so called 'package'. Packages are typically designed for a specifc type or operation/analyses. For example, the glmmTMB package [@glmmTMB] is designed for a rather advanced type of regression analyzes (i.e. mixed effetcs models), the sjPlot package [@sjPlot] was designed for making simple but good looking regression based graphics, or the landscapemetrics package [@landscapemetrics] package was made to facilitate quantifying patterns in landscapes. Note that there are nowadays an enormous amount of packages available, and finding the right tools among all these might be a bit of a challenge. However, when reading up literature about your focal topic, it will soon become clear which packages are the workhorses in your field.
+
+For installing packages, one can do that manually by clicking the install icon in the package pane (same as help/plot pane) and searching for the desired package. We will now install the 'openxlsx' package [@openxlsx]. This package is useful to export data as excel files and does not come by default when installing R. We can use the following code to install it:
+
+```{r}
+
+install.packages('openxlsx', repos =  "https://cloud.r-project.org")
+
+```
+
+One needs to install a package only once on a machine, but before you can use it in an R session, you need to load it, This you can do with the 'library' function.
+
+```{r}
+
+library(openxlsx)
+
+```
+
+# Saving and importing data
+
+Importing data correctly is often a major hurdle when working with R, especially with more complicated datasets and types. Lets first save our sitydat daatset as a txt file and reload it. After that, we repeat this exercise but export and import data in excel format.
+
+We save our dataset as a tab delimted txt file in our working directory as follows:
+
+```{r}
+
+write.table(citydat, 'citydat.txt', sep = '\t')
+
+```
+
+In your working directory, you will now find a txt file containing the citydat dataset. You can read that data again in R using the read.table() function. To avoid confusion, we give this uploaded dataset a different name.
+
+```{r}
+
+citydat_uploaded <- read.table('citydat.txt', sep = '\t', dec = '.')
+
+```
+
+Since Microsoft excel is still an often used medium for data entry among students, it is useful to be able to export data as excel files as well as import it:
+
+```{r}
+
+write.xlsx(citydat, 'citydat.xlsx')
+
+```
+
+Verify that the data is now as an Excel file in your working directory and
+
+```{r}
+
+citydat_uploaded2 <- read.xlsx('citydat.xlsx')
+
+```
+
+# Referencing
+
+When using R for preparing reports and articles and all that, one needs to cite it correctly. The citation of your current R version is available as follows:
+
+```{r}
+
+citation()
+
+```
+
+All used packages that contain functions that are not available in base R also require a citation. Those can also be acquired using the citation() funtion.
+
+```{r}
+
+citation("openxlsx")
+
+```
+
+# Making some simple plots
+
+Here we can use some data that is available to R through the 'palmerpenguins' package [@palmerpenguins]. We will use the 'penguins' dataset.
+
+```{r}
+
+install.packages('palmerpenguins', repos =  "https://cloud.r-project.org")
+
+library(palmerpenguins)
+
+```
+
+We can use some basic functions to explore the data.
+
+```{r}
+head(penguins)
+
+str(penguins)
+
+summary(penguins)
+    
+```
+
+Lets make the most basic scatter plot by having bill length on the x axis and bill depth on the y axis.
+
+```{r}
+
+plot(penguins$bill_length_mm, penguins$bill_depth_mm)
+    
+```
+
+Strange to have three clusters? why would that be?
+
+```{r}
+
+plot(penguins$bill_length_mm, penguins$bill_depth_mm, col = penguins$species)
+
+```
+
+Right - because we are looking at three species of course! Lets pimp the plot a bit by giving it a proper title and adjust the axes titles as well.
+
+```{r}
+
+plot(penguins$bill_length_mm, penguins$bill_depth_mm, col = penguins$species, main = 'Relationship penguin bill length and depth ', 
+     xlab = 'Bill length (mm)', ylab = 'Bill depth (mm)', pch = 16, cex = 1.5)
+
+```
+
+In the plot pane, you can now export your artwork directly to your working directory. Please do this and open it in your working directory.
+
+- Export -\> Save as Image
+
+Another very simple way of displaying data is the use of boxplots. This shows the distribution of on a continuous variables separately for each category level.
+
+```{r}
+#| code-copy: true
+
+boxplot(penguins$bill_length_mm ~ penguins$species, main = 'Bill depth distribution across penguin species', 
+     xlab = 'Species', ylab = 'Bill depth (mm)', pch = 16, cex = 1.5, col = 'lightgreen')
+
+```
+
+# Exercises
+
+- Can you make a boxplot with penguin bill length across the three species? Please adjust the title and axes accordingly and have the boxes in pink.
+
+- Can you produce a visualization about the relationship between flipper length and body weight in penguins?
+
+- Make three vectors: one containing a running number from 1 to 5, one with your top five favorite movies, and one with how often you have seen that particular movie (approximately). Generate a dataframe based on these three vectors and save it as an excel file in your working directory.
+
+- Please display the 'gilgais' dataset in the MASS package [@MASS]. What is this data about? Can you make a plot that shows how pH at depth 80 cm varies along the transect? Line graph or points, or both? What is your preference? Please save the data as a txt file in your working directory.
+
+- What is the MuMIn package [@MuMIn] developed for?
+
+- Bonus points: can you make a boxplot that shows the distribution of body weight for male and females penguins, but just for the species 'Adelie'?
+
+- Save your R script in your working directory and verify it is there. Close R and reopen it with your saved script. Please rerun the entire thing. Any thoughts about this?
+
+# References

@@ -1,0 +1,15 @@
+# About the e-book {.unnumbered}
+
+This booklet accompanies the course "Introduction to R and RStudio" which is part of the MSc program in [Biosciences](https://www.nord.no/en/studies/biosciences-masters-programme) at [Nord University](https://www.nord.no/en).
+
+By reading this booklet, you should get a good introduction to Software R. We will cover the following sections:
+
+- Installing R and RStudio
+- Working with projects, scripts and data
+- Data wrangling and data management
+- Data visualization
+- Reproducible workflows with Quarto
+
+### How to contribute? {.unnumbered}
+
+There are several ways to contribute to improving this booklet. First, by showing up in the class and discussing the content with us and your class mates, you will give us valuable insight that can be used to improve the content. Second, you could send me an e-mail (erlend.b.nilsen\@nord-no). Third, if you are familiar with GitHub you could either submit pull requests or raise an issue. The link to the GitHub repo could be found in the menu line to the right.
