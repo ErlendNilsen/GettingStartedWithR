@@ -1,0 +1,5 @@
+# Data wrangling and management
+
+In this section, we will introduce you to the concept of data wrangling and data management.
+
+![](images/Bilde1.jpg){fig-align="center"}

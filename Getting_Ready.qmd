@@ -1,0 +1,13 @@
+# Getting Ready!
+
+In this part of the book we will get you started with R and RStudio.
+
+![](images/clipboard-890563520.jpeg){width="181"}
+
+![](images/RStudio.png){width="274"}
+
+#### What is R anyway?
+
+R is programming language and software environment that was initially developed for statistical computing and data visualization. It is open-source, meaning that source code is freely available and that the entire community can contribute with developing tools or applications, or with fixing bugs. Advancing from statistical computing, R has also proven its use as a GIS or remote sensing tool, as well as for many other applications such as processing of genetic data, providing appealing web applications (e.g interactive maps), etc. R is freely available and is one of the most important workhorses in data sciences. R is code based, and code is saved as 'scripts'. Combined with open data, such scripts facilitate collaboration, sharing or methods, and reproducible science.
+
+So yes, you are going to learn a new language. This can be a bit daunting in the beginning, but it opens world of tools and opportunities, and you will not longer rely on corporate software for that - how cool is that?

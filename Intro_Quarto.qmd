@@ -1,0 +1,5 @@
+# Getting started with Quarto {.unnumbered}
+
+In this chapter, we will get you started with Quarto
+
+![](images/Skjermbilde 2023-10-26 130116.png){width="152" height="50"}

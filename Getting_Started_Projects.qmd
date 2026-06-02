@@ -1,0 +1,17 @@
+# Working with projects in RStudio
+
+There are different ways to organise your files and folders, so that they are easy to access and manage in RStudio (or in Office Explorer). If you would like an easy way to access (the correct version of) your project in RStudio, without having to use *set.wd()* or to click Session -\> Set working directory -\> your directory, you can us something that is called "Projects" in RStudio.
+
+A project in RStudio is associated with a specific working directory. For the purpose of this course, there are two main entry points when creating a new project:
+
+- In the upper right corner in RStudio, you can click on the icon "Project (None)":
+
+![](images/Skjermbilde 2026-06-02 131031.png){width="76"}
+
+- Alternatively, you can use the file menu: File -\> New Project
+
+In either case, you will be prompted to the following menu:
+
+![](images/Skjermbilde 2026-06-02 131338.png){width="309"}
+
+For the purpose of this course, you should normally choose one of the upper two options. If you want to create a new directory ("folder"), you should choose the upper one. If you already have a directory you should choose the second option. For those of you that are using a version control system like Git (and GitHub), you should choose the last one.

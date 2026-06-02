@@ -8,7 +8,7 @@
 
 <meta name="author" content="Erlend B. Nilsen, Nord University">
 
-<title>1&nbsp; What is R? – Introduction to R and RStudio</title>
+<title>1&nbsp; Installing R and the Rstudio interface – Introduction to R and RStudio</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -69,8 +69,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./Using_Quarto2.html" rel="next">
-<link href="./index.html" rel="prev">
+<link href="./Getting_Started_Projects.html" rel="next">
+<link href="./Getting_Ready.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -121,7 +121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Getting_Started2_R.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is R?</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Getting_Ready.html">Getting Ready!</a></li><li class="breadcrumb-item"><a href="./Getting_Started2_R.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing R and the Rstudio interface</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -137,28 +137,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Introduction to R and RStudio</a> 
-        <div class="sidebar-tools-main tools-wide">
-    <a href="https://github.com/ErlendNilsen/PopEcology_NordUni_booklet" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/ErlendNilsen/GettingStartedWithR" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
     <div class="dropdown">
-      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Introduction-to-R-and-RStudio.epub">
-              <i class="bi bi-journal pe-1"></i>
-            Download ePub
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Introduction-to-R-and-RStudio.pdf">
-              <i class="bi bi-file-pdf pe-1"></i>
-            Download PDF
-            </a>
-          </li>
-      </ul>
-    </div>
-    <div class="dropdown">
-      <a href="" title="Share" id="quarto-navigation-tool-dropdown-1" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
-      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-1">
           <li>
             <a class="dropdown-item sidebar-tools-main-item" href="https://www.facebook.com/sharer/sharer.php?u=|url|">
               <i class="bi bi-facebook pe-1"></i>
@@ -189,18 +172,92 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">About the e-book</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./Getting_Ready.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Ready!</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Getting_Started2_R.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is R?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing R and the Rstudio interface</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Getting_Started_Projects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Working with projects in RStudio</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Getting_Started_functions_packages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Functions and packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Getting_started_reading_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Saving and importing data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./Intro_Data_Wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data wrangling and management</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Placeholder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Placeholder</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./Intro_Data_viz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data viz!!</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Placeholder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Placeholder</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./Intro_Quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting started with Quarto</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Using_Quarto2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Using Quarto for reproducible science in RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Using Quarto for reproducible science in RStudio</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -211,23 +268,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#installing-r-and-the-rstudio-interface" id="toc-installing-r-and-the-rstudio-interface" class="nav-link active" data-scroll-target="#installing-r-and-the-rstudio-interface"><span class="header-section-number">2</span> Installing R and the Rstudio interface</a></li>
-  <li><a href="#using-r-through-rstudio" id="toc-using-r-through-rstudio" class="nav-link" data-scroll-target="#using-r-through-rstudio"><span class="header-section-number">3</span> Using R through Rstudio</a></li>
-  <li><a href="#functions-and-packages" id="toc-functions-and-packages" class="nav-link" data-scroll-target="#functions-and-packages"><span class="header-section-number">4</span> Functions and packages</a></li>
-  <li><a href="#saving-and-importing-data" id="toc-saving-and-importing-data" class="nav-link" data-scroll-target="#saving-and-importing-data"><span class="header-section-number">5</span> Saving and importing data</a></li>
-  <li><a href="#referencing" id="toc-referencing" class="nav-link" data-scroll-target="#referencing"><span class="header-section-number">6</span> Referencing</a></li>
-  <li><a href="#making-some-simple-plots" id="toc-making-some-simple-plots" class="nav-link" data-scroll-target="#making-some-simple-plots"><span class="header-section-number">7</span> Making some simple plots</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">8</span> Exercises</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">9</span> References</a></li>
+  <li><a href="#using-r-through-rstudio" id="toc-using-r-through-rstudio" class="nav-link active" data-scroll-target="#using-r-through-rstudio"><span class="header-section-number">2</span> Using R through Rstudio</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">3</span> Exercises</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/ErlendNilsen/PopEcology_NordUni_booklet/edit/main/Getting_Started2_R.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/ErlendNilsen/PopEcology_NordUni_booklet/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/ErlendNilsen/GettingStartedWithR/edit/main/Getting_Started2_R.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/ErlendNilsen/GettingStartedWithR/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Getting_Ready.html">Getting Ready!</a></li><li class="breadcrumb-item"><a href="./Getting_Started2_R.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing R and the Rstudio interface</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is R?</span></h1>
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing R and the Rstudio interface</span></h1>
 </div>
 
 
@@ -244,18 +295,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>R is programming language and software environment that was initially developed for statistical computing and data visualization. It is open-source, meaning that source code is freely available and that the entire community can contribute with developing tools or applications, or with fixing bugs. Advancing from statistical computing, R has also proven its use as a GIS or remote sensing tool, as well as for many other applications such as processing of genetic data, providing appealing web applications (e.g interactive maps), etc. R is freely available and is one of the most important workhorses in data sciences. R is code based, and code is saved as ‘scripts’. Combined with open data, such scripts facilitate collaboration, sharing or methods, and reproducible science.</p>
-<p>So yes, you are going to learn a new language. This can be a bit daunting in the beginning, but it opens world of tools and opportunities, and you will not longer rely on corporate software for that - how cool is that?</p>
-<section id="installing-r-and-the-rstudio-interface" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Installing R and the Rstudio interface</h1>
 <p>R software if freely available at the <a href="https://cran.r-project.org/">CRAN</a> website (the Comprehensive R Archive Network). Peak around at the website for a bit - you can see that it is available for various operation systems and has extensive documentation through the R homepage and journal. The R community has as of today (12 August 2026) produced no less than 22509 packages, each of them containing a variety of tools for specific purposes. For example the ‘<a href="https://cran.r-project.org/web/packages/terra/index.html">terra</a>’ package <span class="citation" data-cites="terra">[@terra]</span> is developed for spatial data analyzes. Again, each package is accompanied with lots of background information in the form of manuals and/or publications. But more about that later.</p>
 <p>R in itself is maybe the most user friendly software platform. In its basic form, it consists of an Editor, where you write your code, and a Console, where the code is executed (see below).</p>
 <p><img src="images/clipboard-3980391794.png" class="img-fluid"></p>
 <p>To make R more user friendly, Rstudio was developed by Posit some time ago. Rstudio provides a user friendly and informative interface. It consist of an R editor (see below, top left), where you can open R scripts or other R related files (see for example the .qmd file in the editor for generating this tutorial :). You can see that the script is color coded, which makes the detection of code mistakes easier. The code is executed in the console (bottom left). All the data and generated objects (e.g.&nbsp;a regression model, a dataset) are shown in the ‘environment’ (top right panel). In this panel, you can also track the history of executed code. Finally, the bottom right panel shows the packages stored in your library (i.e.&nbsp;the packages installed on your machine) as well as generated plots. In this panel, you can also find the ‘help’ function. In short, it more user friendly and more informative than the R basic RGui. You can download R and Rstudio through the <a href="https://posit.co/download/rstudio-desktop/">Posit website</a>. To install it on your machine, first download and install R, after which you download and install Rstudio. After successfully installing both, you will find Rstudio under your applications.</p>
 <p><img src="images/clipboard-377306973.png" class="img-fluid"></p>
-</section>
-<section id="using-r-through-rstudio" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Using R through Rstudio</h1>
+<section id="using-r-through-rstudio" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Using R through Rstudio</h1>
 <p>R and Rstudio are readily installed at most machines at Nord University. Please type ‘Rstudio’ in the search tab of your machine and open the program. It automatically links to R, so there is no need to open R as well.</p>
 <p>We will start exploring R from a blank script:</p>
 <ul>
@@ -384,238 +430,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="functions-and-packages" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Functions and packages</h1>
-<p>R is a function based language, and we can apply functions on objects. For example, we can ask the maximum value out of the population vector, or ask R to sort the cities alphabetically or in reverse order. Note that we can include arguments within functions to adjust how the functions perform.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">max</span>(population)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 724290</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(cities)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Alta"      "Levanger"  "Oslo"      "Steinkjer" "Trondheim"</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(cities, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] "Trondheim" "Steinkjer" "Oslo"      "Levanger"  "Alta"     </code></pre>
-</div>
-</div>
-<p>You can learn about each function by writing a ‘?’ in front of it. This will show the required information in the ‘help’ pane of Rstudio. Please check out a few.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>?sum</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>starting httpd help server ... done</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>?data.frame</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Base R comes with a lot of useful default functions for data management, mathematics, graphics, and some basic statistics. Although those are extremely useful already, sometimes one needs some functions that do not come by default. In most cases, functions comes as a collection withing a so called ‘package’. Packages are typically designed for a specifc type or operation/analyses. For example, the glmmTMB package <span class="citation" data-cites="glmmTMB">[@glmmTMB]</span> is designed for a rather advanced type of regression analyzes (i.e.&nbsp;mixed effetcs models), the sjPlot package <span class="citation" data-cites="sjPlot">[@sjPlot]</span> was designed for making simple but good looking regression based graphics, or the landscapemetrics package <span class="citation" data-cites="landscapemetrics">[@landscapemetrics]</span> package was made to facilitate quantifying patterns in landscapes. Note that there are nowadays an enormous amount of packages available, and finding the right tools among all these might be a bit of a challenge. However, when reading up literature about your focal topic, it will soon become clear which packages are the workhorses in your field.</p>
-<p>For installing packages, one can do that manually by clicking the install icon in the package pane (same as help/plot pane) and searching for the desired package. We will now install the ‘openxlsx’ package <span class="citation" data-cites="openxlsx">[@openxlsx]</span>. This package is useful to export data as excel files and does not come by default when installing R. We can use the following code to install it:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">'openxlsx'</span>, <span class="at">repos =</span>  <span class="st">"https://cloud.r-project.org"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Installing package into 'C:/Users/01705133/AppData/Local/R/win-library/4.4'
-(as 'lib' is unspecified)</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>package 'openxlsx' successfully unpacked and MD5 sums checked
-
-The downloaded binary packages are in
-    C:\Users\01705133\AppData\Local\Temp\Rtmp0UBEan\downloaded_packages</code></pre>
-</div>
-</div>
-<p>One needs to install a package only once on a machine, but before you can use it in an R session, you need to load it, This you can do with the ‘library’ function.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(openxlsx)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="saving-and-importing-data" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Saving and importing data</h1>
-<p>Importing data correctly is often a major hurdle when working with R, especially with more complicated datasets and types. Lets first save our sitydat daatset as a txt file and reload it. After that, we repeat this exercise but export and import data in excel format.</p>
-<p>We save our dataset as a tab delimted txt file in our working directory as follows:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.table</span>(citydat, <span class="st">'citydat.txt'</span>, <span class="at">sep =</span> <span class="st">'</span><span class="sc">\t</span><span class="st">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>In your working directory, you will now find a txt file containing the citydat dataset. You can read that data again in R using the read.table() function. To avoid confusion, we give this uploaded dataset a different name.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>citydat_uploaded <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">'citydat.txt'</span>, <span class="at">sep =</span> <span class="st">'</span><span class="sc">\t</span><span class="st">'</span>, <span class="at">dec =</span> <span class="st">'.'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Since Microsoft excel is still an often used medium for data entry among students, it is useful to be able to export data as excel files as well as import it:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.xlsx</span>(citydat, <span class="st">'citydat.xlsx'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>Verify that the data is now as an Excel file in your working directory and</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>citydat_uploaded2 <span class="ot">&lt;-</span> <span class="fu">read.xlsx</span>(<span class="st">'citydat.xlsx'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="referencing" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Referencing</h1>
-<p>When using R for preparing reports and articles and all that, one needs to cite it correctly. The citation of your current R version is available as follows:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">citation</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>To cite R in publications use:
-
-  R Core Team (2025). _R: A Language and Environment for Statistical
-  Computing_. R Foundation for Statistical Computing, Vienna, Austria.
-  &lt;https://www.R-project.org/&gt;.
-
-A BibTeX entry for LaTeX users is
-
-  @Manual{,
-    title = {R: A Language and Environment for Statistical Computing},
-    author = {{R Core Team}},
-    organization = {R Foundation for Statistical Computing},
-    address = {Vienna, Austria},
-    year = {2025},
-    url = {https://www.R-project.org/},
-  }
-
-We have invested a lot of time and effort in creating R, please cite it
-when using it for data analysis. See also 'citation("pkgname")' for
-citing R packages.</code></pre>
-</div>
-</div>
-<p>All used packages that contain functions that are not available in base R also require a citation. Those can also be acquired using the citation() funtion.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">citation</span>(<span class="st">"openxlsx"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>To cite package 'openxlsx' in publications use:
-
-  Schauberger P, Walker A (2025). _openxlsx: Read, Write and Edit xlsx
-  Files_. R package version 4.2.8.1,
-  &lt;https://CRAN.R-project.org/package=openxlsx&gt;.
-
-A BibTeX entry for LaTeX users is
-
-  @Manual{,
-    title = {openxlsx: Read, Write and Edit xlsx Files},
-    author = {Philipp Schauberger and Alexander Walker},
-    year = {2025},
-    note = {R package version 4.2.8.1},
-    url = {https://CRAN.R-project.org/package=openxlsx},
-  }</code></pre>
-</div>
-</div>
-</section>
-<section id="making-some-simple-plots" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Making some simple plots</h1>
-<p>Here we can use some data that is available to R through the ‘palmerpenguins’ package <span class="citation" data-cites="palmerpenguins">[@palmerpenguins]</span>. We will use the ‘penguins’ dataset.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">'palmerpenguins'</span>, <span class="at">repos =</span>  <span class="st">"https://cloud.r-project.org"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>Installing package into 'C:/Users/01705133/AppData/Local/R/win-library/4.4'
-(as 'lib' is unspecified)</code></pre>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>package 'palmerpenguins' successfully unpacked and MD5 sums checked
-
-The downloaded binary packages are in
-    C:\Users\01705133\AppData\Local\Temp\Rtmp0UBEan\downloaded_packages</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(palmerpenguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<p>We can use some basic functions to explore the data.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 6 × 8
-  species island    bill_length_mm bill_depth_mm flipper_length_mm body_mass_g
-  &lt;fct&gt;   &lt;fct&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;int&gt;       &lt;int&gt;
-1 Adelie  Torgersen           39.1          18.7               181        3750
-2 Adelie  Torgersen           39.5          17.4               186        3800
-3 Adelie  Torgersen           40.3          18                 195        3250
-4 Adelie  Torgersen           NA            NA                  NA          NA
-5 Adelie  Torgersen           36.7          19.3               193        3450
-6 Adelie  Torgersen           39.3          20.6               190        3650
-# ℹ 2 more variables: sex &lt;fct&gt;, year &lt;int&gt;</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>tibble [344 × 8] (S3: tbl_df/tbl/data.frame)
- $ species          : Factor w/ 3 levels "Adelie","Chinstrap",..: 1 1 1 1 1 1 1 1 1 1 ...
- $ island           : Factor w/ 3 levels "Biscoe","Dream",..: 3 3 3 3 3 3 3 3 3 3 ...
- $ bill_length_mm   : num [1:344] 39.1 39.5 40.3 NA 36.7 39.3 38.9 39.2 34.1 42 ...
- $ bill_depth_mm    : num [1:344] 18.7 17.4 18 NA 19.3 20.6 17.8 19.6 18.1 20.2 ...
- $ flipper_length_mm: int [1:344] 181 186 195 NA 193 190 181 195 193 190 ...
- $ body_mass_g      : int [1:344] 3750 3800 3250 NA 3450 3650 3625 4675 3475 4250 ...
- $ sex              : Factor w/ 2 levels "female","male": 2 1 1 NA 1 2 1 2 NA NA ...
- $ year             : int [1:344] 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 ...</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(penguins)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>      species          island    bill_length_mm  bill_depth_mm  
- Adelie   :152   Biscoe   :168   Min.   :32.10   Min.   :13.10  
- Chinstrap: 68   Dream    :124   1st Qu.:39.23   1st Qu.:15.60  
- Gentoo   :124   Torgersen: 52   Median :44.45   Median :17.30  
-                                 Mean   :43.92   Mean   :17.15  
-                                 3rd Qu.:48.50   3rd Qu.:18.70  
-                                 Max.   :59.60   Max.   :21.50  
-                                 NA's   :2       NA's   :2      
- flipper_length_mm  body_mass_g       sex           year     
- Min.   :172.0     Min.   :2700   female:165   Min.   :2007  
- 1st Qu.:190.0     1st Qu.:3550   male  :168   1st Qu.:2007  
- Median :197.0     Median :4050   NA's  : 11   Median :2008  
- Mean   :200.9     Mean   :4202                Mean   :2008  
- 3rd Qu.:213.0     3rd Qu.:4750                3rd Qu.:2009  
- Max.   :231.0     Max.   :6300                Max.   :2009  
- NA's   :2         NA's   :2                                 </code></pre>
-</div>
-</div>
-<p>Lets make the most basic scatter plot by having bill length on the x axis and bill depth on the y axis.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(penguins<span class="sc">$</span>bill_length_mm, penguins<span class="sc">$</span>bill_depth_mm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Getting_Started2_R_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Strange to have three clusters? why would that be?</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(penguins<span class="sc">$</span>bill_length_mm, penguins<span class="sc">$</span>bill_depth_mm, <span class="at">col =</span> penguins<span class="sc">$</span>species)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Getting_Started2_R_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Right - because we are looking at three species of course! Lets pimp the plot a bit by giving it a proper title and adjust the axes titles as well.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(penguins<span class="sc">$</span>bill_length_mm, penguins<span class="sc">$</span>bill_depth_mm, <span class="at">col =</span> penguins<span class="sc">$</span>species, <span class="at">main =</span> <span class="st">'Relationship penguin bill length and depth '</span>, </span>
-<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">'Bill length (mm)'</span>, <span class="at">ylab =</span> <span class="st">'Bill depth (mm)'</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">1.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Getting_Started2_R_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>In the plot pane, you can now export your artwork directly to your working directory. Please do this and open it in your working directory.</p>
-<ul>
-<li>Export -&gt; Save as Image</li>
-</ul>
-<p>Another very simple way of displaying data is the use of boxplots. This shows the distribution of on a continuous variables separately for each category level.</p>
-<div class="cell" data-code-copy="true">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(penguins<span class="sc">$</span>bill_length_mm <span class="sc">~</span> penguins<span class="sc">$</span>species, <span class="at">main =</span> <span class="st">'Bill depth distribution across penguin species'</span>, </span>
-<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">'Species'</span>, <span class="at">ylab =</span> <span class="st">'Bill depth (mm)'</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">1.5</span>, <span class="at">col =</span> <span class="st">'lightgreen'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="Getting_Started2_R_files/figure-html/unnamed-chunk-26-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="exercises" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> Exercises</h1>
+<section id="exercises" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Exercises</h1>
 <ul>
 <li><p>Can you make a boxplot with penguin bill length across the three species? Please adjust the title and axes accordingly and have the boxes in pink.</p></li>
 <li><p>Can you produce a visualization about the relationship between flipper length and body weight in penguins?</p></li>
@@ -625,9 +441,6 @@ The downloaded binary packages are in
 <li><p>Bonus points: can you make a boxplot that shows the distribution of body weight for male and females penguins, but just for the species ‘Adelie’?</p></li>
 <li><p>Save your R script in your working directory and verify it is there. Close R and reopen it with your saved script. Please rerun the entire thing. Any thoughts about this?</p></li>
 </ul>
-</section>
-<section id="references" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> References</h1>
 
 
 </section>
@@ -1035,13 +848,13 @@ The downloaded binary packages are in
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="About the e-book">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">About the e-book</span>
+      <a href="./Getting_Ready.html" class="pagination-link" aria-label="Getting Ready!">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Getting Ready!</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./Using_Quarto2.html" class="pagination-link" aria-label="Using Quarto for reproducible science in RStudio">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Using Quarto for reproducible science in RStudio</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./Getting_Started_Projects.html" class="pagination-link" aria-label="Working with projects in RStudio">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Working with projects in RStudio</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1050,4 +863,4 @@ The downloaded binary packages are in
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ErlendNilsen/PopEcology_NordUni_booklet/edit/main/Getting_Started2_R.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/ErlendNilsen/PopEcology_NordUni_booklet/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ErlendNilsen/GettingStartedWithR/edit/main/Getting_Started2_R.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/ErlendNilsen/GettingStartedWithR/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

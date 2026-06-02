@@ -1,0 +1,1424 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrreprt}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{anyfontsize}
+\usepackage{multirow}
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Introduction to R and RStudio},
+  pdfauthor={Erlend B. Nilsen, Nord University},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Introduction to R and RStudio}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A gentle introduction}
+\author{Erlend B. Nilsen \and Sam Steyaert \and Michael A. Patten}
+\date{}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+
+\bookmarksetup{startatroot}
+
+\chapter*{About the e-book}\label{about-the-e-book}
+\addcontentsline{toc}{chapter}{About the e-book}
+
+\markboth{About the e-book}{About the e-book}
+
+This booklet accompanies the course ``Introduction to R and RStudio''
+which is part of the MSc program in
+\href{https://www.nord.no/en/studies/biosciences-masters-programme}{Biosciences}
+at \href{https://www.nord.no/en}{Nord University}.
+
+By reading this booklet, you should get a good introduction to Software
+R. We will cover the following sections:
+
+\begin{itemize}
+\tightlist
+\item
+  Installing R and RStudio
+\item
+  Working with projects, scripts and data
+\item
+  Data wrangling and data management
+\item
+  Data visualization
+\item
+  Reproducible workflows with Quarto
+\end{itemize}
+
+\subsection*{How to contribute?}\label{how-to-contribute}
+\addcontentsline{toc}{subsection}{How to contribute?}
+
+There are several ways to contribute to improving this booklet. First,
+by showing up in the class and discussing the content with us and your
+class mates, you will give us valuable insight that can be used to
+improve the content. Second, you could send me an e-mail
+(erlend.b.nilsen@nord-no). Third, if you are familiar with GitHub you
+could either submit pull requests or raise an issue. The link to the
+GitHub repo could be found in the menu line to the right.
+
+\bookmarksetup{startatroot}
+
+\chapter{What is R?}\label{what-is-r}
+
+R is programming language and software environment that was initially
+developed for statistical computing and data visualization. It is
+open-source, meaning that source code is freely available and that the
+entire community can contribute with developing tools or applications,
+or with fixing bugs. Advancing from statistical computing, R has also
+proven its use as a GIS or remote sensing tool, as well as for many
+other applications such as processing of genetic data, providing
+appealing web applications (e.g interactive maps), etc. R is freely
+available and is one of the most important workhorses in data sciences.
+R is code based, and code is saved as `scripts'. Combined with open
+data, such scripts facilitate collaboration, sharing or methods, and
+reproducible science.
+
+So yes, you are going to learn a new language. This can be a bit
+daunting in the beginning, but it opens world of tools and
+opportunities, and you will not longer rely on corporate software for
+that - how cool is that?
+
+\bookmarksetup{startatroot}
+
+\chapter{Installing R and the Rstudio
+interface}\label{installing-r-and-the-rstudio-interface}
+
+R software if freely available at the
+\href{https://cran.r-project.org/}{CRAN} website (the Comprehensive R
+Archive Network). Peak around at the website for a bit - you can see
+that it is available for various operation systems and has extensive
+documentation through the R homepage and journal. The R community has as
+of today (12 August 2026) produced no less than 22509 packages, each of
+them containing a variety of tools for specific purposes. For example
+the
+`\href{https://cran.r-project.org/web/packages/terra/index.html}{terra}'
+package {[}@terra{]} is developed for spatial data analyzes. Again, each
+package is accompanied with lots of background information in the form
+of manuals and/or publications. But more about that later.
+
+R in itself is maybe the most user friendly software platform. In its
+basic form, it consists of an Editor, where you write your code, and a
+Console, where the code is executed (see below).
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/clipboard-3980391794.png}}
+
+To make R more user friendly, Rstudio was developed by Posit some time
+ago. Rstudio provides a user friendly and informative interface. It
+consist of an R editor (see below, top left), where you can open R
+scripts or other R related files (see for example the .qmd file in the
+editor for generating this tutorial :). You can see that the script is
+color coded, which makes the detection of code mistakes easier. The code
+is executed in the console (bottom left). All the data and generated
+objects (e.g.~a regression model, a dataset) are shown in the
+`environment' (top right panel). In this panel, you can also track the
+history of executed code. Finally, the bottom right panel shows the
+packages stored in your library (i.e.~the packages installed on your
+machine) as well as generated plots. In this panel, you can also find
+the `help' function. In short, it more user friendly and more
+informative than the R basic RGui. You can download R and Rstudio
+through the \href{https://posit.co/download/rstudio-desktop/}{Posit
+website}. To install it on your machine, first download and install R,
+after which you download and install Rstudio. After successfully
+installing both, you will find Rstudio under your applications.
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/clipboard-377306973.png}}
+
+\bookmarksetup{startatroot}
+
+\chapter{Using R through Rstudio}\label{using-r-through-rstudio}
+
+R and Rstudio are readily installed at most machines at Nord University.
+Please type `Rstudio' in the search tab of your machine and open the
+program. It automatically links to R, so there is no need to open R as
+well.
+
+We will start exploring R from a blank script:
+
+\begin{itemize}
+\item
+  File -\textgreater{} New File -\textgreater{} R script; or
+\item
+  ctrl + shift + N; or
+\item
+  click the upper left green/white cross icon and select new R script.
+\end{itemize}
+
+A new blank untitledx.R file should open now in the editor. The name of
+the scripts is displayed in red, meaning that it has not been saved yet.
+After every script modification, the name of the script turns red -
+don't forget to save your code regularly. So\ldots. where should we save
+it?
+
+You can save your R code, data, results, graphics and all that in any
+folder on your machine. The folder where you store all that is called
+your `working directory'. For example, you can make a new folder
+directly on your machine (e.g.~`Getting Started in R'). Later on, you
+will see that you can easily also make folders directly from within R.
+Linking your R session to the correct directory is essential for loading
+data and saving it in the right place. There are several ways to do
+that, but for now you can use:
+
+\begin{itemize}
+\tightlist
+\item
+  Session -\textgreater{} Set Working Directory -\textgreater{} Choose
+  Directory\ldots{} (and now navigate to your folder and click it)
+\end{itemize}
+
+In the console, you will see that R has now used the `setwd()' function
+(set working directory) to that specific folder. If you want to know
+which working directory you are currently working in, you can use the
+`getwd()' function to verify or identify. You can copy/paste or type the
+code below in your editor and execute it (click in front of it or select
+a chunk of code and press ctrl + Enter). The path to the right folder
+will now show in your console. Now you can save your R script (File
+-\textgreater{} `save as' or click on the save icon) giving it an
+appropriate name (e.g.~gettingstartedinR) and you will see that this
+file now appears on your designated folder. Any plot or data you save
+during this session will be stored in this particular folder. Now you
+can open the script by clicking on it in the folder, or from within
+Rstudio (File -\textgreater{} Open File -\textgreater{} navigate to your
+script).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Identify your working directory: }
+
+\FunctionTok{getwd}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "C:/Users/01705133/OneDrive - Nord universitet/Prosjekter/Forskningstema/GettingStartedWithR"
+\end{verbatim}
+
+In its simplest way, R can just be used as a calculator - type 4+5 in
+your R script, highlight it, and press `ctrl + enter'. This will execute
+your code and show the result in the R console.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DecValTok{4} \SpecialCharTok{+} \DecValTok{5} 
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 9
+\end{verbatim}
+
+R is an object oriented language, meaning that you can generate objects
+which can contain values, chatracters, vectors, entire datasets, maps,
+etc. When you generate an object, it will show in your Rstudio
+environment.
+
+For example, we will generate the object `Five' and it will just contain
+the number `5':
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Five }\OtherTok{\textless{}{-}} \DecValTok{5} 
+\end{Highlighting}
+\end{Shaded}
+
+Copy and paste the code above in your R script. To execute it, highlight
+it and click `Run' or press `ctrl + enter' to send it to the R console
+where it gets executed. Once executed, the object will show as a `value'
+type of data in your environment. To call you object, to see whet it
+contains, you can type the object name in your scripts and execute it,
+again by higlighting it and pressing `ctrl + enter'. This will `print'
+the content of your object in the R console.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Five }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 5
+\end{verbatim}
+
+What happens if you print `five' instead? With no capital? Right, you
+will get an error message, as R is case sensitive! Obviously, R cannot
+find an nonexistent object\ldots{} The error messages or warning
+messages you get in R sessions are actually extremely useful for
+debugging your code. Please read them and use the info you get to come
+to a solution. We can use the object names to do calculations with:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DecValTok{2}  \SpecialCharTok{*}\NormalTok{ Five }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 10
+\end{verbatim}
+
+\ldots{} or apply functions on objects:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sqrt}\NormalTok{(Five) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 2.236068
+\end{verbatim}
+
+We will talk about functions and their use later. Lets first generate a
+few more `vector' objects (a column of elements) and put those together
+in a `dataframe' (i.e.~a collection of vectors). Data frames are
+probably the most common type of datasets used in Biosciences. You can
+consider it as an excel sheet with a certain number of rows and columns
+of different data types.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# First, we generate three vectors, containing the names of cities (characters), the human population size, and the municipality size (sq km). }
+
+\NormalTok{cities }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}Oslo\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Trondheim\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Levanger\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Steinkjer\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}Alta\textquotesingle{}}\NormalTok{)}
+\NormalTok{population }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{724290}\NormalTok{, }\DecValTok{216518}\NormalTok{, }\DecValTok{20732}\NormalTok{, }\DecValTok{24064}\NormalTok{, }\DecValTok{8715}\NormalTok{)}
+\NormalTok{size }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{454}\NormalTok{, }\DecValTok{526}\NormalTok{, }\DecValTok{645}\NormalTok{, }\DecValTok{2122}\NormalTok{, }\DecValTok{3849}\NormalTok{)}
+
+\CommentTok{\# ... and print the vectors}
+\NormalTok{cities}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "Oslo"      "Trondheim" "Levanger"  "Steinkjer" "Alta"     
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{population}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 724290 216518  20732  24064   8715
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{size}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1]  454  526  645 2122 3849
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# we can use the data.frame() function to \textquotesingle{}glue\textquotesingle{} the vector together in as a data frame object we call \textquotesingle{}citydat\textquotesingle{}}
+
+\NormalTok{citydat }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(cities, population, size)}
+
+\CommentTok{\# ... and print the dataframe: }
+
+\NormalTok{citydat}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+     cities population size
+1      Oslo     724290  454
+2 Trondheim     216518  526
+3  Levanger      20732  645
+4 Steinkjer      24064 2122
+5      Alta       8715 3849
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{citydat[}\FunctionTok{which}\NormalTok{(citydat}\SpecialCharTok{$}\NormalTok{cities }\SpecialCharTok{==} \FunctionTok{max}\NormalTok{(citydat}\SpecialCharTok{$}\NormalTok{population)), ] }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] cities     population size      
+<0 rows> (or 0-length row.names)
+\end{verbatim}
+
+The chunck above - some things to learn from it. First, the `\#' is used
+for annotation, for explanation. Everything to the right of a `\#' sign
+is not considered as code. This helps to get inform the audience about
+the intention of the following operations. Secondly, the code is color
+coded with blue indicating numerics and dark greeks as characters or
+categorical data. Black is everything else, like object names and
+functions. The concatenate function c() is used to make individual
+vectors. Note that character vectors are green and in between '\,' sign
+within the function.
+
+If we want to refer to specific columns or field in our dataframe, we
+use the `\$' sign between the dataframe name and specific field. For
+example, asking for the poplation field out of the citydat dataframe, we
+can write:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{citydat}\SpecialCharTok{$}\NormalTok{population}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 724290 216518  20732  24064   8715
+\end{verbatim}
+
+\ldots or we can use the infividual field in a dataframe to make
+calcucations. Let's calculate population density in our five
+municipalities:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{citydat}\SpecialCharTok{$}\NormalTok{population}\SpecialCharTok{/}\NormalTok{citydat}\SpecialCharTok{$}\NormalTok{size}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 1595.352423  411.631179   32.142636   11.340245    2.264224
+\end{verbatim}
+
+We can also add this directly in our dataframe by assigning it a logical
+fieldname:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{citydat}\SpecialCharTok{$}\NormalTok{density }\OtherTok{\textless{}{-}}\NormalTok{ citydat}\SpecialCharTok{$}\NormalTok{population}\SpecialCharTok{/}\NormalTok{citydat}\SpecialCharTok{$}\NormalTok{size}
+  
+\CommentTok{\# check}
+
+\NormalTok{citydat}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+     cities population size     density
+1      Oslo     724290  454 1595.352423
+2 Trondheim     216518  526  411.631179
+3  Levanger      20732  645   32.142636
+4 Steinkjer      24064 2122   11.340245
+5      Alta       8715 3849    2.264224
+\end{verbatim}
+
+\bookmarksetup{startatroot}
+
+\chapter{Functions and packages}\label{functions-and-packages}
+
+R is a function based language, and we can apply functions on objects.
+For example, we can ask the maximum value out of the population vector,
+or ask R to sort the cities alphabetically or in reverse order. Note
+that we can include arguments within functions to adjust how the
+functions perform.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{max}\NormalTok{(population)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 724290
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sort}\NormalTok{(cities)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "Alta"      "Levanger"  "Oslo"      "Steinkjer" "Trondheim"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sort}\NormalTok{(cities, }\AttributeTok{decreasing =} \ConstantTok{TRUE}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "Trondheim" "Steinkjer" "Oslo"      "Levanger"  "Alta"     
+\end{verbatim}
+
+You can learn about each function by writing a `?' in front of it. This
+will show the required information in the `help' pane of Rstudio. Please
+check out a few.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{?sum}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+starting httpd help server ... done
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{?data.frame}
+\end{Highlighting}
+\end{Shaded}
+
+Base R comes with a lot of useful default functions for data management,
+mathematics, graphics, and some basic statistics. Although those are
+extremely useful already, sometimes one needs some functions that do not
+come by default. In most cases, functions comes as a collection withing
+a so called `package'. Packages are typically designed for a specifc
+type or operation/analyses. For example, the glmmTMB package
+{[}@glmmTMB{]} is designed for a rather advanced type of regression
+analyzes (i.e.~mixed effetcs models), the sjPlot package {[}@sjPlot{]}
+was designed for making simple but good looking regression based
+graphics, or the landscapemetrics package {[}@landscapemetrics{]}
+package was made to facilitate quantifying patterns in landscapes. Note
+that there are nowadays an enormous amount of packages available, and
+finding the right tools among all these might be a bit of a challenge.
+However, when reading up literature about your focal topic, it will soon
+become clear which packages are the workhorses in your field.
+
+For installing packages, one can do that manually by clicking the
+install icon in the package pane (same as help/plot pane) and searching
+for the desired package. We will now install the `openxlsx' package
+{[}@openxlsx{]}. This package is useful to export data as excel files
+and does not come by default when installing R. We can use the following
+code to install it:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{\textquotesingle{}openxlsx\textquotesingle{}}\NormalTok{, }\AttributeTok{repos =}  \StringTok{"https://cloud.r{-}project.org"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Installing package into 'C:/Users/01705133/AppData/Local/R/win-library/4.4'
+(as 'lib' is unspecified)
+\end{verbatim}
+
+\begin{verbatim}
+package 'openxlsx' successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+    C:\Users\01705133\AppData\Local\Temp\RtmpQ9Filg\downloaded_packages
+\end{verbatim}
+
+One needs to install a package only once on a machine, but before you
+can use it in an R session, you need to load it, This you can do with
+the `library' function.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(openxlsx)}
+\end{Highlighting}
+\end{Shaded}
+
+\bookmarksetup{startatroot}
+
+\chapter{Saving and importing data}\label{saving-and-importing-data}
+
+Importing data correctly is often a major hurdle when working with R,
+especially with more complicated datasets and types. Lets first save our
+sitydat daatset as a txt file and reload it. After that, we repeat this
+exercise but export and import data in excel format.
+
+We save our dataset as a tab delimted txt file in our working directory
+as follows:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{write.table}\NormalTok{(citydat, }\StringTok{\textquotesingle{}citydat.txt\textquotesingle{}}\NormalTok{, }\AttributeTok{sep =} \StringTok{\textquotesingle{}}\SpecialCharTok{\textbackslash{}t}\StringTok{\textquotesingle{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+In your working directory, you will now find a txt file containing the
+citydat dataset. You can read that data again in R using the
+read.table() function. To avoid confusion, we give this uploaded dataset
+a different name.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{citydat\_uploaded }\OtherTok{\textless{}{-}} \FunctionTok{read.table}\NormalTok{(}\StringTok{\textquotesingle{}citydat.txt\textquotesingle{}}\NormalTok{, }\AttributeTok{sep =} \StringTok{\textquotesingle{}}\SpecialCharTok{\textbackslash{}t}\StringTok{\textquotesingle{}}\NormalTok{, }\AttributeTok{dec =} \StringTok{\textquotesingle{}.\textquotesingle{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Since Microsoft excel is still an often used medium for data entry among
+students, it is useful to be able to export data as excel files as well
+as import it:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{write.xlsx}\NormalTok{(citydat, }\StringTok{\textquotesingle{}citydat.xlsx\textquotesingle{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+Verify that the data is now as an Excel file in your working directory
+and
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{citydat\_uploaded2 }\OtherTok{\textless{}{-}} \FunctionTok{read.xlsx}\NormalTok{(}\StringTok{\textquotesingle{}citydat.xlsx\textquotesingle{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\bookmarksetup{startatroot}
+
+\chapter{Referencing}\label{referencing}
+
+When using R for preparing reports and articles and all that, one needs
+to cite it correctly. The citation of your current R version is
+available as follows:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{citation}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+To cite R in publications use:
+
+  R Core Team (2025). _R: A Language and Environment for Statistical
+  Computing_. R Foundation for Statistical Computing, Vienna, Austria.
+  <https://www.R-project.org/>.
+
+A BibTeX entry for LaTeX users is
+
+  @Manual{,
+    title = {R: A Language and Environment for Statistical Computing},
+    author = {{R Core Team}},
+    organization = {R Foundation for Statistical Computing},
+    address = {Vienna, Austria},
+    year = {2025},
+    url = {https://www.R-project.org/},
+  }
+
+We have invested a lot of time and effort in creating R, please cite it
+when using it for data analysis. See also 'citation("pkgname")' for
+citing R packages.
+\end{verbatim}
+
+All used packages that contain functions that are not available in base
+R also require a citation. Those can also be acquired using the
+citation() funtion.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{citation}\NormalTok{(}\StringTok{"openxlsx"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+To cite package 'openxlsx' in publications use:
+
+  Schauberger P, Walker A (2025). _openxlsx: Read, Write and Edit xlsx
+  Files_. R package version 4.2.8.1,
+  <https://CRAN.R-project.org/package=openxlsx>.
+
+A BibTeX entry for LaTeX users is
+
+  @Manual{,
+    title = {openxlsx: Read, Write and Edit xlsx Files},
+    author = {Philipp Schauberger and Alexander Walker},
+    year = {2025},
+    note = {R package version 4.2.8.1},
+    url = {https://CRAN.R-project.org/package=openxlsx},
+  }
+\end{verbatim}
+
+\bookmarksetup{startatroot}
+
+\chapter{Making some simple plots}\label{making-some-simple-plots}
+
+Here we can use some data that is available to R through the
+`palmerpenguins' package {[}@palmerpenguins{]}. We will use the
+`penguins' dataset.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{\textquotesingle{}palmerpenguins\textquotesingle{}}\NormalTok{, }\AttributeTok{repos =}  \StringTok{"https://cloud.r{-}project.org"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Installing package into 'C:/Users/01705133/AppData/Local/R/win-library/4.4'
+(as 'lib' is unspecified)
+\end{verbatim}
+
+\begin{verbatim}
+package 'palmerpenguins' successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+    C:\Users\01705133\AppData\Local\Temp\RtmpQ9Filg\downloaded_packages
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(palmerpenguins)}
+\end{Highlighting}
+\end{Shaded}
+
+We can use some basic functions to explore the data.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{head}\NormalTok{(penguins)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+# A tibble: 6 x 8
+  species island    bill_length_mm bill_depth_mm flipper_length_mm body_mass_g
+  <fct>   <fct>              <dbl>         <dbl>             <int>       <int>
+1 Adelie  Torgersen           39.1          18.7               181        3750
+2 Adelie  Torgersen           39.5          17.4               186        3800
+3 Adelie  Torgersen           40.3          18                 195        3250
+4 Adelie  Torgersen           NA            NA                  NA          NA
+5 Adelie  Torgersen           36.7          19.3               193        3450
+6 Adelie  Torgersen           39.3          20.6               190        3650
+# i 2 more variables: sex <fct>, year <int>
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{str}\NormalTok{(penguins)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+tibble [344 x 8] (S3: tbl_df/tbl/data.frame)
+ $ species          : Factor w/ 3 levels "Adelie","Chinstrap",..: 1 1 1 1 1 1 1 1 1 1 ...
+ $ island           : Factor w/ 3 levels "Biscoe","Dream",..: 3 3 3 3 3 3 3 3 3 3 ...
+ $ bill_length_mm   : num [1:344] 39.1 39.5 40.3 NA 36.7 39.3 38.9 39.2 34.1 42 ...
+ $ bill_depth_mm    : num [1:344] 18.7 17.4 18 NA 19.3 20.6 17.8 19.6 18.1 20.2 ...
+ $ flipper_length_mm: int [1:344] 181 186 195 NA 193 190 181 195 193 190 ...
+ $ body_mass_g      : int [1:344] 3750 3800 3250 NA 3450 3650 3625 4675 3475 4250 ...
+ $ sex              : Factor w/ 2 levels "female","male": 2 1 1 NA 1 2 1 2 NA NA ...
+ $ year             : int [1:344] 2007 2007 2007 2007 2007 2007 2007 2007 2007 2007 ...
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(penguins)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+      species          island    bill_length_mm  bill_depth_mm  
+ Adelie   :152   Biscoe   :168   Min.   :32.10   Min.   :13.10  
+ Chinstrap: 68   Dream    :124   1st Qu.:39.23   1st Qu.:15.60  
+ Gentoo   :124   Torgersen: 52   Median :44.45   Median :17.30  
+                                 Mean   :43.92   Mean   :17.15  
+                                 3rd Qu.:48.50   3rd Qu.:18.70  
+                                 Max.   :59.60   Max.   :21.50  
+                                 NA's   :2       NA's   :2      
+ flipper_length_mm  body_mass_g       sex           year     
+ Min.   :172.0     Min.   :2700   female:165   Min.   :2007  
+ 1st Qu.:190.0     1st Qu.:3550   male  :168   1st Qu.:2007  
+ Median :197.0     Median :4050   NA's  : 11   Median :2008  
+ Mean   :200.9     Mean   :4202                Mean   :2008  
+ 3rd Qu.:213.0     3rd Qu.:4750                3rd Qu.:2009  
+ Max.   :231.0     Max.   :6300                Max.   :2009  
+ NA's   :2         NA's   :2                                 
+\end{verbatim}
+
+Lets make the most basic scatter plot by having bill length on the x
+axis and bill depth on the y axis.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(penguins}\SpecialCharTok{$}\NormalTok{bill\_length\_mm, penguins}\SpecialCharTok{$}\NormalTok{bill\_depth\_mm)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Getting_Started2_R_files/figure-pdf/unnamed-chunk-23-1.pdf}}
+
+Strange to have three clusters? why would that be?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(penguins}\SpecialCharTok{$}\NormalTok{bill\_length\_mm, penguins}\SpecialCharTok{$}\NormalTok{bill\_depth\_mm, }\AttributeTok{col =}\NormalTok{ penguins}\SpecialCharTok{$}\NormalTok{species)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Getting_Started2_R_files/figure-pdf/unnamed-chunk-24-1.pdf}}
+
+Right - because we are looking at three species of course! Lets pimp the
+plot a bit by giving it a proper title and adjust the axes titles as
+well.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(penguins}\SpecialCharTok{$}\NormalTok{bill\_length\_mm, penguins}\SpecialCharTok{$}\NormalTok{bill\_depth\_mm, }\AttributeTok{col =}\NormalTok{ penguins}\SpecialCharTok{$}\NormalTok{species, }\AttributeTok{main =} \StringTok{\textquotesingle{}Relationship penguin bill length and depth \textquotesingle{}}\NormalTok{, }
+     \AttributeTok{xlab =} \StringTok{\textquotesingle{}Bill length (mm)\textquotesingle{}}\NormalTok{, }\AttributeTok{ylab =} \StringTok{\textquotesingle{}Bill depth (mm)\textquotesingle{}}\NormalTok{, }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{cex =} \FloatTok{1.5}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Getting_Started2_R_files/figure-pdf/unnamed-chunk-25-1.pdf}}
+
+In the plot pane, you can now export your artwork directly to your
+working directory. Please do this and open it in your working directory.
+
+\begin{itemize}
+\tightlist
+\item
+  Export -\textgreater{} Save as Image
+\end{itemize}
+
+Another very simple way of displaying data is the use of boxplots. This
+shows the distribution of on a continuous variables separately for each
+category level.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{boxplot}\NormalTok{(penguins}\SpecialCharTok{$}\NormalTok{bill\_length\_mm }\SpecialCharTok{\textasciitilde{}}\NormalTok{ penguins}\SpecialCharTok{$}\NormalTok{species, }\AttributeTok{main =} \StringTok{\textquotesingle{}Bill depth distribution across penguin species\textquotesingle{}}\NormalTok{, }
+     \AttributeTok{xlab =} \StringTok{\textquotesingle{}Species\textquotesingle{}}\NormalTok{, }\AttributeTok{ylab =} \StringTok{\textquotesingle{}Bill depth (mm)\textquotesingle{}}\NormalTok{, }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{cex =} \FloatTok{1.5}\NormalTok{, }\AttributeTok{col =} \StringTok{\textquotesingle{}lightgreen\textquotesingle{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Getting_Started2_R_files/figure-pdf/unnamed-chunk-26-1.pdf}}
+
+\bookmarksetup{startatroot}
+
+\chapter{Exercises}\label{exercises}
+
+\begin{itemize}
+\item
+  Can you make a boxplot with penguin bill length across the three
+  species? Please adjust the title and axes accordingly and have the
+  boxes in pink.
+\item
+  Can you produce a visualization about the relationship between flipper
+  length and body weight in penguins?
+\item
+  Make three vectors: one containing a running number from 1 to 5, one
+  with your top five favorite movies, and one with how often you have
+  seen that particular movie (approximately). Generate a dataframe based
+  on these three vectors and save it as an excel file in your working
+  directory.
+\item
+  Please display the `gilgais' dataset in the MASS package {[}@MASS{]}.
+  What is this data about? Can you make a plot that shows how pH at
+  depth 80 cm varies along the transect? Line graph or points, or both?
+  What is your preference? Please save the data as a txt file in your
+  working directory.
+\item
+  What is the MuMIn package {[}@MuMIn{]} developed for?
+\item
+  Bonus points: can you make a boxplot that shows the distribution of
+  body weight for male and females penguins, but just for the species
+  `Adelie'?
+\item
+  Save your R script in your working directory and verify it is there.
+  Close R and reopen it with your saved script. Please rerun the entire
+  thing. Any thoughts about this?
+\end{itemize}
+
+\bookmarksetup{startatroot}
+
+\chapter{References}\label{references}
+
+\bookmarksetup{startatroot}
+
+\chapter{Using Quarto for reproducible science in
+RStudio}\label{sec-quarto-for-reproducible-science}
+
+Quarto enables you to weave together content and executable code into a
+finished document. To learn more about Quarto see
+\url{https://quarto.org}.
+
+It is very useful to use a Quarto-document as a basis for your project
+rather than a R-script file. In addition to executable R-code, the
+document can contain text, figures, pictures, tables and even citations.
+
+For your thesis work, or in later projects, learning Quarto can be very
+useful and help you making your work transparent and reproducible. And
+you can choose your level of engagement: You can use it almost like a
+regular R-script file but with some additional possibility to add
+comments and text in various formats, or you can write your entire
+thesis based on Quarto implemented in R-Studio!
+
+This document just contain a very brief introduction to Quarto. But
+should you choose to use if for your projects, there are a range of very
+good open access sources that can serve as additional sources. These
+include the official getting started with quarto-guide
+(\href{https://quarto.org/docs/get-started/hello/rstudio.html}{here}) .
+In addition, \href{https://bioceed.w.uib.no/}{bioCEED} (a Centre of
+Excellence in Biology Education, hosted by the University in Bergen) has
+a great resource that will help you learn enough to write your thesis in
+quarto (\href{https://biostats-r.github.io/biostats/quarto/}{here}).
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{How does Quarto help you make your project reproducible?}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Of course, using Quarto does not guarantee that your project is
+reproducible, but it can be a helpful tool if you are using R or other
+scripting tools to analyse and visualize your data. Using script
+(commands, code) rather than ``point-and-click'' software makes is much
+easier to redo your analyses (either by yourself in the future, or by
+others). Wrapping it in a Quarto document make the whole project much
+more accessible as you can include text and comments together with your
+code. And if you write your complete thesis (or just Methods and Results
+sections) in Quarto, you can ensure that all results and outputs are
+always based on the latest version of data and code. A common reason for
+errors in thesis (and published papers as well) is due to mistakes that
+can happen when you cut-and-paste'' from the R-output to your word
+document. This is also discussed in
+\href{https://www.nature.com/articles/d41586-022-00563-z}{Perkel 2022}.
+
+\end{tcolorbox}
+
+\section{Getting started with Quarto}\label{getting-started-with-quarto}
+
+It is easy to get started using Quarto from RStudio. The first thing you
+should do after starting RStudio is to open a fresh Quarto document. To
+do so, select
+\texttt{File\ -\textgreater{}\ New\ file\ -\textgreater{}\ Quarto\ document}
+from the menu line. You will then be prompted through a set of choices.
+Typically, you would be asked to define a title, an author and output
+format. The title will appear at the top of your document, and later
+when you render to the chosen output format it will also appear at the
+top of the output (rendered) document, together with the author and
+other metadata. In the base installation, you will be asked to chose
+among ``pdf'', ``word'' or ``html'' output formats. We will here start
+with ``html'', but it is easy to change this later. Note that some
+packages works best with certain output formats, and that some
+additional formatting might be needed when switching between output
+formats.
+
+\includegraphics[width=5.09375in,height=\textheight,keepaspectratio]{images/clipboard-2377485790.png}
+
+One this has been done, you are read to start creating your Quarto
+document. Note that the file is not yet saved, and this might be a good
+moment to save the file (just save it like you save a regular script
+file in RStudio, with the file extention .qmd). If you do not save the
+file now, you will also be asked to save your file the first time you
+try to render the file.
+
+\section{Rendering the document or just running
+R-code}\label{rendering-the-document-or-just-running-r-code}
+
+If you work in the visual editor, the easiest way to insert R-code (or
+other code languages) is to select
+\texttt{Insert\ -\textgreater{}\ Executable\ Cell} from the menu line.
+You can also use \texttt{Ctrl+Alt+I} as a short cut. Once you have done
+that a new empty code block will appear (the chunk below is a picture,
+not a real code chunk).
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/clipboard-3769013781.png}}
+
+In the code block, you can add any R-code you like just like in a normal
+script file. By clicking on the ``play'' button at the upper right
+corner you can run the code. You can also run the code by selecting the
+part of the code you would like to run just like you do in a script
+file. When you work on your analyses and figures, this will be the
+typical way of working with the code. The output will then appear in a
+box just below the code chunk.
+
+\subsection{Rendering the document}\label{rendering-the-document}
+
+If you want to render the document you click the Render button at the
+menu line.
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/clipboard-2655776625.png}}
+
+Rendering the document in this context means to ``run'' the entire
+document, execute any embedded code, and produce an output in the
+selected format including output from the code, text and any other
+output you have made.
+
+You can add option to the the code chunk to control how the output will
+look. You do that by adding options, as shown below:
+
+\pandocbounded{\includegraphics[keepaspectratio]{images/Skjermbilde 2023-10-26 083928.png}}
+
+The \texttt{echo:\ false} option disables the printing of code (only
+output is displayed). This is useful if you want to produce a document
+that you want to share with others that might not be interested in
+seeing your code.
+
+\section{Displaying the results in tables and
+text}\label{displaying-the-results-in-tables-and-text}
+
+Once you have done some analyses and have some results or numbers, you
+can present those in the text or in tables. For this part, we first need
+to load the \texttt{tidyverse} package. This package (or collection of
+packages) is very useful, so you should make sure you have that
+downloaded and installed.
+
+\subsection{Creating some fake data}\label{creating-some-fake-data}
+
+For the examples below, we will create some fake data that will be used
+in some simple analyses and visualizations. Lets assume we have measured
+the age and length of some fish that we have collected as part of a
+larger survey. First we can create the data and have a look at them.
+Using the \texttt{knitr::kable} function will make it look nicer in the
+html output document, but is not needed if you want to inspect the data
+inside R-Studio. Also, if you render to word, it will not work.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyverse)}
+
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{234}\NormalTok{)}
+
+\NormalTok{Fake\_data }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}\AttributeTok{length =} \FunctionTok{rnorm}\NormalTok{(}\DecValTok{10}\NormalTok{, }\AttributeTok{mean=}\DecValTok{10}\NormalTok{, }\AttributeTok{sd=}\DecValTok{2}\NormalTok{), }
+                    \AttributeTok{age =} \FunctionTok{rpois}\NormalTok{(}\DecValTok{10}\NormalTok{, }\DecValTok{10}\NormalTok{))}
+
+\CommentTok{\# Fake\_data}
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(Fake\_data)}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rr@{}}
+\toprule\noalign{}
+length & age \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+11.321540 & 10 \\
+5.894034 & 13 \\
+7.001588 & 9 \\
+12.942466 & 11 \\
+12.918277 & 13 \\
+10.280278 & 10 \\
+10.418369 & 7 \\
+3.927820 & 11 \\
+9.026132 & 6 \\
+7.824265 & 10 \\
+\end{longtable}
+}
+
+\begin{tcolorbox}[enhanced jigsaw, arc=.35mm, bottomrule=.15mm, bottomtitle=1mm, breakable, colback=white, colbacktitle=quarto-callout-note-color!10!white, colframe=quarto-callout-note-color-frame, coltitle=black, left=2mm, leftrule=.75mm, opacityback=0, opacitybacktitle=0.6, rightrule=.15mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Note about the data we just created}, titlerule=0mm, toprule=.15mm, toptitle=1mm]
+
+Note that the results might change each time we create a new fake data
+set, because they are generated using a random number generator drawing
+from a normal distribution. We can avoid this by ``setting the seed''
+(\texttt{set.seed(467)}) in the code chunk above. You can put any number
+you like in the set.seed function. Whether you want it to generate the
+same result or not each time you run the code depends on the situation.
+If you a hash-tag in front of \texttt{set.seed()}, so that it will be
+included when you execute the code.
+
+\end{tcolorbox}
+
+\subsection{A minimal analysis
+example}\label{a-minimal-analysis-example}
+
+Lets say we want to see if there is a relationship between age and
+length of the fish. We can in this case do this (under some assumptions)
+using a linear model (using the \texttt{lm} function that is included in
+the base installation of R) and look at the summary of the model.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{M1 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(length}\SpecialCharTok{\textasciitilde{}}\NormalTok{age, }\AttributeTok{data=}\NormalTok{Fake\_data)}
+\FunctionTok{summary}\NormalTok{(M1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+Call:
+lm(formula = length ~ age, data = Fake_data)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-5.2047 -1.9654  0.4519  1.9231  3.8315 
+
+Coefficients:
+            Estimate Std. Error t value Pr(>|t|)  
+(Intercept)  9.38461    4.78109   1.963   0.0853 .
+age         -0.02291    0.46748  -0.049   0.9621  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 3.171 on 8 degrees of freedom
+Multiple R-squared:  0.0003002, Adjusted R-squared:  -0.1247 
+F-statistic: 0.002402 on 1 and 8 DF,  p-value: 0.9621
+\end{verbatim}
+
+\subsection{Creating tables for your
+output}\label{creating-tables-for-your-output}
+
+If we render the document like this, the result will be visible in the
+output document, but not in a very nice format. There are many ways you
+can create nice tables in Quarto. Here is just one example based on the
+\texttt{gtsummary} package.
+
+\textbf{Table 1:} Summary of results
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(gtsummary)}
+\FunctionTok{tbl\_regression}\NormalTok{(M1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{table}
+\fontsize{12.0pt}{14.0pt}\selectfont
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc}
+\toprule
+\textbf{Characteristic} & \textbf{Beta} & \textbf{95\% CI} & \textbf{p-value} \\ 
+\midrule\addlinespace[2.5pt]
+age & -0.02 & -1.1, 1.1 & >0.9 \\ 
+\bottomrule
+\end{tabular*}
+\begin{minipage}{\linewidth}
+\vspace{.05em}
+Abbreviation: CI = Confidence Interval\\
+\end{minipage}
+\end{table}
+
+\subsection{Inline code}\label{inline-code}
+
+In addition to presenting the output in tables or other output objects,
+it is also possible to present relevant information directly in the
+text. To do so, you can use what we call \emph{\texttt{inline\ code}}.
+For instance you might want to calculate 2 + 2 and display the results
+in the text. You can do that by typing that 2 + 2 equals 4. A more
+relevant example might be that you in your methods section want to
+present the sample size for your study. Based on our fake data set
+(\texttt{Fake\_data} created above), we can say that our sample size is
+n=10.
+
+\section{Figures and illustrations}\label{figures-and-illustrations}
+
+Usually, we also want to present our results in figures and other
+illustrations. Again we can use our fake data set \texttt{Fake\_data} as
+a basis for our example. Using the \texttt{ggplot2} package (which is
+included in \texttt{tidyverse} collection), we can make a simple plot
+and embed that in our document (Figure~\ref{fig-fake}).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{p1 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data=}\NormalTok{Fake\_data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{age, }\AttributeTok{y=}\NormalTok{length))}\SpecialCharTok{+}
+    \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{colour =} \StringTok{"pink"}\NormalTok{, }\AttributeTok{fill =} \StringTok{"pink"}\NormalTok{, }\AttributeTok{alpha=}\FloatTok{0.2}\NormalTok{, }\AttributeTok{linewidth=}\DecValTok{2}\NormalTok{, }\AttributeTok{method =} \StringTok{"lm"}\NormalTok{) }\SpecialCharTok{+}
+    \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size=}\DecValTok{3}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.4}\NormalTok{, }\AttributeTok{colour =} \StringTok{"darkred"}\NormalTok{) }\SpecialCharTok{+}
+    \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+    \FunctionTok{theme}\NormalTok{(}\AttributeTok{text =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size=}\DecValTok{17}\NormalTok{))}
+
+\NormalTok{p1}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{Using_Quarto2_files/figure-pdf/fig-fake-1.pdf}}
+
+}
+
+\caption{\label{fig-fake}This figure is embedded in the quarto document}
+
+\end{figure}%
+
+\section{Working with the output format and layout using the YAML
+section}\label{working-with-the-output-format-and-layout-using-the-yaml-section}
+
+The section at the top of the document - between the two sets of three
+dotted lines (---) is the YAML section. YAML is metadata for the
+document, and describe basic properties like output format (e.g.~pdf,
+html or docx), the title of the document and other features. If you
+want, you can add many options to the YAML section, in order to style
+and format the document the way you want. For our use in this class, we
+will only specify output format, author, date and point to the
+bibliography file. There are many other options that you can explore, to
+be able to format the document the way you would like.
+
+\section{Citations}\label{citations}
+
+If you want to use Quarto for writing your thesis, you should know how
+to insert citations into the document. You can easily do so using tools
+from the menu line, almost like in a word document. The references
+should be stored in a bibliography file on the *.bib format. In the YAML
+header (see section above in this document), you should point to the
+bibliography file using \texttt{bibliography:\ filename.bib} . In our
+case, the bibliography file is called \texttt{bib\_example.bib} and is
+already included in the YAML at the start of the document.
+
+Ti include citations, use select
+\texttt{Insert\ -\textgreater{}\ Citation} from the menu line (or - use
+the shortcut \texttt{Ctr+Shift+F8).} When inserting a reference like
+this ``\emph{previous attempts to esimate the size of the fin whale
+population based on distance sampling {[}@moore2011{]} has shown
+that\ldots{}}'', it will appear in the text as a ``normal'' in-text
+citation. {[}@sollmann2015{]} In addition, the full reference will be
+listed in the Reference section at the end of the document.
+
+If you want your in-text references and/or reference list to appear in a
+specific format, you can specify the citation style using a *csl file
+(csl is short for Citation Style Language). Many publishers and journals
+have their own style, and you can find and download additional styles
+\href{https://www.zotero.org/styles}{here}. To use the style, you should
+again point to the style-file in the YAML header. In our case this will
+be \texttt{csl:example.csl}
+
+\section{Pictures}\label{pictures}
+
+You can insert pictures in the text by clicking on the picture icon on
+the menu line in the visual editor, and select a picture from your
+files. There are several available options with respect to formatting
+the picture (size, alignment etc).
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{images/Bilde1.jpg}}
+
+}
+
+\caption{Fig 2: Golden eagle on a ptarmigan nest - from our field
+project on ptarmigan ecology in Lierne, Central Norway}
+
+\end{figure}%
+
+\section{Working with the output format and
+layout}\label{working-with-the-output-format-and-layout}
+
+The section at the top of the document - between the two sets of three
+dotted lines (---) is the YAML section. YAML is metadata for the
+document, and describe basic properties like output format (e.g.~pdf,
+html or docx), the title of the document and other features. If you
+want, you can add many options to the YAML section, in order to style
+and format the document the way you want.
+
+
+
+
+\end{document}

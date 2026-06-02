@@ -10,17 +10,33 @@ book:
       orcid: 0000-0002-5119-8331
     - name: "Sam Steyaert"
     - name: "Michael A. Patten"
-  repo-url: https://github.com/ErlendNilsen/PopEcology_NordUni_booklet
+  repo-url: https://github.com/ErlendNilsen/GettingStartedWithR
   repo-branch: main
   repo-actions: [edit, issue]
   sharing: [facebook, twitter]
-  downloads: [epub, pdf]
   cover-image: RStudio.png
   
   chapters:
     - index.qmd
-    - Getting_Started2_R.qmd
-    - Using_Quarto2.qmd
+    
+    - part: Getting_Ready.qmd
+      chapters: 
+      - Getting_Started2_R.qmd
+      - Getting_Started_Projects.qmd
+      - Getting_Started_functions_packages.qmd
+      - Getting_started_reading_data.qmd
+    
+    - part: Intro_Data_Wrangling.qmd
+      chapters: 
+      - Placeholder.qmd
+    
+    - part: Intro_Data_viz.qmd
+      chapters: 
+      - Placeholder.qmd
+    
+    - part: Intro_Quarto.qmd
+      chapters: 
+      - Using_Quarto2.qmd
 
 
 format:

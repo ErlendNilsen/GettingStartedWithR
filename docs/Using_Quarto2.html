@@ -8,7 +8,7 @@
 
 <meta name="author" content="Erlend B. Nilsen, Nord University">
 
-<title>2&nbsp; Using Quarto for reproducible science in RStudio – Introduction to R and RStudio</title>
+<title>7&nbsp; Using Quarto for reproducible science in RStudio – Introduction to R and RStudio</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -69,7 +69,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./Getting_Started2_R.html" rel="prev">
+<link href="./Intro_Quarto.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -120,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Using_Quarto2.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Using Quarto for reproducible science in RStudio</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Intro_Quarto.html">Getting started with Quarto</a></li><li class="breadcrumb-item"><a href="./Using_Quarto2.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Using Quarto for reproducible science in RStudio</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -136,28 +136,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Introduction to R and RStudio</a> 
-        <div class="sidebar-tools-main tools-wide">
-    <a href="https://github.com/ErlendNilsen/PopEcology_NordUni_booklet" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/ErlendNilsen/GettingStartedWithR" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
     <div class="dropdown">
-      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <a href="" title="Share" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Introduction-to-R-and-RStudio.epub">
-              <i class="bi bi-journal pe-1"></i>
-            Download ePub
-            </a>
-          </li>
-          <li>
-            <a class="dropdown-item sidebar-tools-main-item" href="./Introduction-to-R-and-RStudio.pdf">
-              <i class="bi bi-file-pdf pe-1"></i>
-            Download PDF
-            </a>
-          </li>
-      </ul>
-    </div>
-    <div class="dropdown">
-      <a href="" title="Share" id="quarto-navigation-tool-dropdown-1" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Share"><i class="bi bi-share"></i></a>
-      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-1">
           <li>
             <a class="dropdown-item sidebar-tools-main-item" href="https://www.facebook.com/sharer/sharer.php?u=|url|">
               <i class="bi bi-facebook pe-1"></i>
@@ -188,18 +171,92 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">About the e-book</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./Getting_Ready.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting Ready!</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Getting_Started2_R.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is R?</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installing R and the Rstudio interface</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Getting_Started_Projects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Working with projects in RStudio</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Getting_Started_functions_packages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Functions and packages</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Getting_started_reading_data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Saving and importing data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./Intro_Data_Wrangling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data wrangling and management</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Placeholder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Placeholder</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./Intro_Data_viz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data viz!!</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Placeholder.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Placeholder</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./Intro_Quarto.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting started with Quarto</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./Using_Quarto2.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Using Quarto for reproducible science in RStudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Using Quarto for reproducible science in RStudio</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -210,32 +267,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#getting-started-with-quarto" id="toc-getting-started-with-quarto" class="nav-link active" data-scroll-target="#getting-started-with-quarto"><span class="header-section-number">2.1</span> Getting started with Quarto</a></li>
-  <li><a href="#rendering-the-document-or-just-running-r-code" id="toc-rendering-the-document-or-just-running-r-code" class="nav-link" data-scroll-target="#rendering-the-document-or-just-running-r-code"><span class="header-section-number">2.2</span> Rendering the document or just running R-code</a>
+  <li><a href="#getting-started-with-quarto" id="toc-getting-started-with-quarto" class="nav-link active" data-scroll-target="#getting-started-with-quarto"><span class="header-section-number">7.1</span> Getting started with Quarto</a></li>
+  <li><a href="#rendering-the-document-or-just-running-r-code" id="toc-rendering-the-document-or-just-running-r-code" class="nav-link" data-scroll-target="#rendering-the-document-or-just-running-r-code"><span class="header-section-number">7.2</span> Rendering the document or just running R-code</a>
   <ul class="collapse">
-  <li><a href="#rendering-the-document" id="toc-rendering-the-document" class="nav-link" data-scroll-target="#rendering-the-document"><span class="header-section-number">2.2.1</span> Rendering the document</a></li>
+  <li><a href="#rendering-the-document" id="toc-rendering-the-document" class="nav-link" data-scroll-target="#rendering-the-document"><span class="header-section-number">7.2.1</span> Rendering the document</a></li>
   </ul></li>
-  <li><a href="#displaying-the-results-in-tables-and-text" id="toc-displaying-the-results-in-tables-and-text" class="nav-link" data-scroll-target="#displaying-the-results-in-tables-and-text"><span class="header-section-number">2.3</span> Displaying the results in tables and text</a>
+  <li><a href="#displaying-the-results-in-tables-and-text" id="toc-displaying-the-results-in-tables-and-text" class="nav-link" data-scroll-target="#displaying-the-results-in-tables-and-text"><span class="header-section-number">7.3</span> Displaying the results in tables and text</a>
   <ul class="collapse">
-  <li><a href="#creating-some-fake-data" id="toc-creating-some-fake-data" class="nav-link" data-scroll-target="#creating-some-fake-data"><span class="header-section-number">2.3.1</span> Creating some fake data</a></li>
-  <li><a href="#a-minimal-analysis-example" id="toc-a-minimal-analysis-example" class="nav-link" data-scroll-target="#a-minimal-analysis-example"><span class="header-section-number">2.3.2</span> A minimal analysis example</a></li>
-  <li><a href="#creating-tables-for-your-output" id="toc-creating-tables-for-your-output" class="nav-link" data-scroll-target="#creating-tables-for-your-output"><span class="header-section-number">2.3.3</span> Creating tables for your output</a></li>
-  <li><a href="#inline-code" id="toc-inline-code" class="nav-link" data-scroll-target="#inline-code"><span class="header-section-number">2.3.4</span> Inline code</a></li>
+  <li><a href="#creating-some-fake-data" id="toc-creating-some-fake-data" class="nav-link" data-scroll-target="#creating-some-fake-data"><span class="header-section-number">7.3.1</span> Creating some fake data</a></li>
+  <li><a href="#a-minimal-analysis-example" id="toc-a-minimal-analysis-example" class="nav-link" data-scroll-target="#a-minimal-analysis-example"><span class="header-section-number">7.3.2</span> A minimal analysis example</a></li>
+  <li><a href="#creating-tables-for-your-output" id="toc-creating-tables-for-your-output" class="nav-link" data-scroll-target="#creating-tables-for-your-output"><span class="header-section-number">7.3.3</span> Creating tables for your output</a></li>
+  <li><a href="#inline-code" id="toc-inline-code" class="nav-link" data-scroll-target="#inline-code"><span class="header-section-number">7.3.4</span> Inline code</a></li>
   </ul></li>
-  <li><a href="#figures-and-illustrations" id="toc-figures-and-illustrations" class="nav-link" data-scroll-target="#figures-and-illustrations"><span class="header-section-number">2.4</span> Figures and illustrations</a></li>
-  <li><a href="#working-with-the-output-format-and-layout-using-the-yaml-section" id="toc-working-with-the-output-format-and-layout-using-the-yaml-section" class="nav-link" data-scroll-target="#working-with-the-output-format-and-layout-using-the-yaml-section"><span class="header-section-number">2.5</span> Working with the output format and layout using the YAML section</a></li>
-  <li><a href="#citations" id="toc-citations" class="nav-link" data-scroll-target="#citations"><span class="header-section-number">2.6</span> Citations</a></li>
-  <li><a href="#pictures" id="toc-pictures" class="nav-link" data-scroll-target="#pictures"><span class="header-section-number">2.7</span> Pictures</a></li>
-  <li><a href="#working-with-the-output-format-and-layout" id="toc-working-with-the-output-format-and-layout" class="nav-link" data-scroll-target="#working-with-the-output-format-and-layout"><span class="header-section-number">2.8</span> Working with the output format and layout</a></li>
+  <li><a href="#figures-and-illustrations" id="toc-figures-and-illustrations" class="nav-link" data-scroll-target="#figures-and-illustrations"><span class="header-section-number">7.4</span> Figures and illustrations</a></li>
+  <li><a href="#working-with-the-output-format-and-layout-using-the-yaml-section" id="toc-working-with-the-output-format-and-layout-using-the-yaml-section" class="nav-link" data-scroll-target="#working-with-the-output-format-and-layout-using-the-yaml-section"><span class="header-section-number">7.5</span> Working with the output format and layout using the YAML section</a></li>
+  <li><a href="#citations" id="toc-citations" class="nav-link" data-scroll-target="#citations"><span class="header-section-number">7.6</span> Citations</a></li>
+  <li><a href="#pictures" id="toc-pictures" class="nav-link" data-scroll-target="#pictures"><span class="header-section-number">7.7</span> Pictures</a></li>
+  <li><a href="#working-with-the-output-format-and-layout" id="toc-working-with-the-output-format-and-layout" class="nav-link" data-scroll-target="#working-with-the-output-format-and-layout"><span class="header-section-number">7.8</span> Working with the output format and layout</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/ErlendNilsen/PopEcology_NordUni_booklet/edit/main/Using_Quarto2.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/ErlendNilsen/PopEcology_NordUni_booklet/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/ErlendNilsen/GettingStartedWithR/edit/main/Using_Quarto2.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/ErlendNilsen/GettingStartedWithR/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Intro_Quarto.html">Getting started with Quarto</a></li><li class="breadcrumb-item"><a href="./Using_Quarto2.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Using Quarto for reproducible science in RStudio</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span id="sec-quarto-for-reproducible-science" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Using Quarto for reproducible science in RStudio</span></span></h1>
+<h1 class="title"><span id="sec-quarto-for-reproducible-science" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Using Quarto for reproducible science in RStudio</span></span></h1>
 </div>
 
 
@@ -269,19 +326,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Of course, using Quarto does not guarantee that your project is reproducible, but it can be a helpful tool if you are using R or other scripting tools to analyse and visualize your data. Using script (commands, code) rather than “point-and-click” software makes is much easier to redo your analyses (either by yourself in the future, or by others). Wrapping it in a Quarto document make the whole project much more accessible as you can include text and comments together with your code. And if you write your complete thesis (or just Methods and Results sections) in Quarto, you can ensure that all results and outputs are always based on the latest version of data and code. A common reason for errors in thesis (and published papers as well) is due to mistakes that can happen when you cut-and-paste” from the R-output to your word document. This is also discussed in <a href="https://www.nature.com/articles/d41586-022-00563-z">Perkel 2022</a>.</p>
 </div>
 </div>
-<section id="getting-started-with-quarto" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="getting-started-with-quarto"><span class="header-section-number">2.1</span> Getting started with Quarto</h2>
+<section id="getting-started-with-quarto" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="getting-started-with-quarto"><span class="header-section-number">7.1</span> Getting started with Quarto</h2>
 <p>It is easy to get started using Quarto from RStudio. The first thing you should do after starting RStudio is to open a fresh Quarto document. To do so, select <code>File -&gt; New file -&gt; Quarto document</code> from the menu line. You will then be prompted through a set of choices. Typically, you would be asked to define a title, an author and output format. The title will appear at the top of your document, and later when you render to the chosen output format it will also appear at the top of the output (rendered) document, together with the author and other metadata. In the base installation, you will be asked to chose among “pdf”, “word” or “html” output formats. We will here start with “html”, but it is easy to change this later. Note that some packages works best with certain output formats, and that some additional formatting might be needed when switching between output formats.</p>
 <p><img src="images/clipboard-2377485790.png" class="img-fluid" width="489"></p>
 <p>One this has been done, you are read to start creating your Quarto document. Note that the file is not yet saved, and this might be a good moment to save the file (just save it like you save a regular script file in RStudio, with the file extention .qmd). If you do not save the file now, you will also be asked to save your file the first time you try to render the file.</p>
 </section>
-<section id="rendering-the-document-or-just-running-r-code" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="rendering-the-document-or-just-running-r-code"><span class="header-section-number">2.2</span> Rendering the document or just running R-code</h2>
+<section id="rendering-the-document-or-just-running-r-code" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="rendering-the-document-or-just-running-r-code"><span class="header-section-number">7.2</span> Rendering the document or just running R-code</h2>
 <p>If you work in the visual editor, the easiest way to insert R-code (or other code languages) is to select <code>Insert -&gt; Executable Cell</code> from the menu line. You can also use <code>Ctrl+Alt+I</code> as a short cut. Once you have done that a new empty code block will appear (the chunk below is a picture, not a real code chunk).</p>
 <p><img src="images/clipboard-3769013781.png" class="img-fluid"></p>
 <p>In the code block, you can add any R-code you like just like in a normal script file. By clicking on the “play” button at the upper right corner you can run the code. You can also run the code by selecting the part of the code you would like to run just like you do in a script file. When you work on your analyses and figures, this will be the typical way of working with the code. The output will then appear in a box just below the code chunk.</p>
-<section id="rendering-the-document" class="level3" data-number="2.2.1">
-<h3 data-number="2.2.1" class="anchored" data-anchor-id="rendering-the-document"><span class="header-section-number">2.2.1</span> Rendering the document</h3>
+<section id="rendering-the-document" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="rendering-the-document"><span class="header-section-number">7.2.1</span> Rendering the document</h3>
 <p>If you want to render the document you click the Render button at the menu line.</p>
 <p><img src="images/clipboard-2655776625.png" class="img-fluid"></p>
 <p>Rendering the document in this context means to “run” the entire document, execute any embedded code, and produce an output in the selected format including output from the code, text and any other output you have made.</p>
@@ -290,11 +347,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The <code>echo: false</code> option disables the printing of code (only output is displayed). This is useful if you want to produce a document that you want to share with others that might not be interested in seeing your code.</p>
 </section>
 </section>
-<section id="displaying-the-results-in-tables-and-text" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="displaying-the-results-in-tables-and-text"><span class="header-section-number">2.3</span> Displaying the results in tables and text</h2>
+<section id="displaying-the-results-in-tables-and-text" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="displaying-the-results-in-tables-and-text"><span class="header-section-number">7.3</span> Displaying the results in tables and text</h2>
 <p>Once you have done some analyses and have some results or numbers, you can present those in the text or in tables. For this part, we first need to load the <code>tidyverse</code> package. This package (or collection of packages) is very useful, so you should make sure you have that downloaded and installed.</p>
-<section id="creating-some-fake-data" class="level3" data-number="2.3.1">
-<h3 data-number="2.3.1" class="anchored" data-anchor-id="creating-some-fake-data"><span class="header-section-number">2.3.1</span> Creating some fake data</h3>
+<section id="creating-some-fake-data" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="creating-some-fake-data"><span class="header-section-number">7.3.1</span> Creating some fake data</h3>
 <p>For the examples below, we will create some fake data that will be used in some simple analyses and visualizations. Lets assume we have measured the age and length of some fish that we have collected as part of a larger survey. First we can create the data and have a look at them. Using the <code>knitr::kable</code> function will make it look nicer in the html output document, but is not needed if you want to inspect the data inside R-Studio. Also, if you render to word, it will not work.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
@@ -373,8 +430,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="a-minimal-analysis-example" class="level3" data-number="2.3.2">
-<h3 data-number="2.3.2" class="anchored" data-anchor-id="a-minimal-analysis-example"><span class="header-section-number">2.3.2</span> A minimal analysis example</h3>
+<section id="a-minimal-analysis-example" class="level3" data-number="7.3.2">
+<h3 data-number="7.3.2" class="anchored" data-anchor-id="a-minimal-analysis-example"><span class="header-section-number">7.3.2</span> A minimal analysis example</h3>
 <p>Lets say we want to see if there is a relationship between age and length of the fish. We can in this case do this (under some assumptions) using a linear model (using the <code>lm</code> function that is included in the base installation of R) and look at the summary of the model.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>M1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(length<span class="sc">~</span>age, <span class="at">data=</span>Fake_data)</span>
@@ -401,8 +458,8 @@ F-statistic: 0.002402 on 1 and 8 DF,  p-value: 0.9621</code></pre>
 </div>
 </div>
 </section>
-<section id="creating-tables-for-your-output" class="level3" data-number="2.3.3">
-<h3 data-number="2.3.3" class="anchored" data-anchor-id="creating-tables-for-your-output"><span class="header-section-number">2.3.3</span> Creating tables for your output</h3>
+<section id="creating-tables-for-your-output" class="level3" data-number="7.3.3">
+<h3 data-number="7.3.3" class="anchored" data-anchor-id="creating-tables-for-your-output"><span class="header-section-number">7.3.3</span> Creating tables for your output</h3>
 <p>If we render the document like this, the result will be visible in the output document, but not in a very nice format. There are many ways you can create nice tables in Quarto. Here is just one example based on the <code>gtsummary</code> package.</p>
 <p><strong>Table 1:</strong> Summary of results</p>
 <div class="cell">
@@ -887,14 +944,14 @@ F-statistic: 0.002402 on 1 and 8 DF,  p-value: 0.9621</code></pre>
 </div>
 </div>
 </section>
-<section id="inline-code" class="level3" data-number="2.3.4">
-<h3 data-number="2.3.4" class="anchored" data-anchor-id="inline-code"><span class="header-section-number">2.3.4</span> Inline code</h3>
+<section id="inline-code" class="level3" data-number="7.3.4">
+<h3 data-number="7.3.4" class="anchored" data-anchor-id="inline-code"><span class="header-section-number">7.3.4</span> Inline code</h3>
 <p>In addition to presenting the output in tables or other output objects, it is also possible to present relevant information directly in the text. To do so, you can use what we call <em><code>inline code</code></em>. For instance you might want to calculate 2 + 2 and display the results in the text. You can do that by typing that 2 + 2 equals 4. A more relevant example might be that you in your methods section want to present the sample size for your study. Based on our fake data set (<code>Fake_data</code> created above), we can say that our sample size is n=10.</p>
 </section>
 </section>
-<section id="figures-and-illustrations" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="figures-and-illustrations"><span class="header-section-number">2.4</span> Figures and illustrations</h2>
-<p>Usually, we also want to present our results in figures and other illustrations. Again we can use our fake data set <code>Fake_data</code> as a basis for our example. Using the <code>ggplot2</code> package (which is included in <code>tidyverse</code> collection), we can make a simple plot and embed that in our document (<a href="#fig-fake" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>).</p>
+<section id="figures-and-illustrations" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="figures-and-illustrations"><span class="header-section-number">7.4</span> Figures and illustrations</h2>
+<p>Usually, we also want to present our results in figures and other illustrations. Again we can use our fake data set <code>Fake_data</code> as a basis for our example. Using the <code>ggplot2</code> package (which is included in <code>tidyverse</code> collection), we can make a simple plot and embed that in our document (<a href="#fig-fake" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(<span class="at">data=</span>Fake_data, <span class="fu">aes</span>(<span class="at">x=</span>age, <span class="at">y=</span>length))<span class="sc">+</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">colour =</span> <span class="st">"pink"</span>, <span class="at">fill =</span> <span class="st">"pink"</span>, <span class="at">alpha=</span><span class="fl">0.2</span>, <span class="at">linewidth=</span><span class="dv">2</span>, <span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
@@ -910,25 +967,25 @@ F-statistic: 0.002402 on 1 and 8 DF,  p-value: 0.9621</code></pre>
 <img src="Using_Quarto2_files/figure-html/fig-fake-1.png" class="img-fluid figure-img" width="672">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fake-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.1: This figure is embedded in the quarto document
+Figure&nbsp;7.1: This figure is embedded in the quarto document
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
 </section>
-<section id="working-with-the-output-format-and-layout-using-the-yaml-section" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="working-with-the-output-format-and-layout-using-the-yaml-section"><span class="header-section-number">2.5</span> Working with the output format and layout using the YAML section</h2>
+<section id="working-with-the-output-format-and-layout-using-the-yaml-section" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="working-with-the-output-format-and-layout-using-the-yaml-section"><span class="header-section-number">7.5</span> Working with the output format and layout using the YAML section</h2>
 <p>The section at the top of the document - between the two sets of three dotted lines (—) is the YAML section. YAML is metadata for the document, and describe basic properties like output format (e.g.&nbsp;pdf, html or docx), the title of the document and other features. If you want, you can add many options to the YAML section, in order to style and format the document the way you want. For our use in this class, we will only specify output format, author, date and point to the bibliography file. There are many other options that you can explore, to be able to format the document the way you would like.</p>
 </section>
-<section id="citations" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="citations"><span class="header-section-number">2.6</span> Citations</h2>
+<section id="citations" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="citations"><span class="header-section-number">7.6</span> Citations</h2>
 <p>If you want to use Quarto for writing your thesis, you should know how to insert citations into the document. You can easily do so using tools from the menu line, almost like in a word document. The references should be stored in a bibliography file on the *.bib format. In the YAML header (see section above in this document), you should point to the bibliography file using <code>bibliography: filename.bib</code> . In our case, the bibliography file is called <code>bib_example.bib</code> and is already included in the YAML at the start of the document.</p>
 <p>Ti include citations, use select <code>Insert -&gt; Citation</code> from the menu line (or - use the shortcut <code>Ctr+Shift+F8).</code> When inserting a reference like this “<em>previous attempts to esimate the size of the fin whale population based on distance sampling <span class="citation" data-cites="moore2011">[@moore2011]</span> has shown that…</em>”, it will appear in the text as a “normal” in-text citation. <span class="citation" data-cites="sollmann2015">[@sollmann2015]</span> In addition, the full reference will be listed in the Reference section at the end of the document.</p>
 <p>If you want your in-text references and/or reference list to appear in a specific format, you can specify the citation style using a *csl file (csl is short for Citation Style Language). Many publishers and journals have their own style, and you can find and download additional styles <a href="https://www.zotero.org/styles">here</a>. To use the style, you should again point to the style-file in the YAML header. In our case this will be <code>csl:example.csl</code></p>
 </section>
-<section id="pictures" class="level2" data-number="2.7">
-<h2 data-number="2.7" class="anchored" data-anchor-id="pictures"><span class="header-section-number">2.7</span> Pictures</h2>
+<section id="pictures" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="pictures"><span class="header-section-number">7.7</span> Pictures</h2>
 <p>You can insert pictures in the text by clicking on the picture icon on the menu line in the visual editor, and select a picture from your files. There are several available options with respect to formatting the picture (size, alignment etc).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -937,8 +994,8 @@ Figure&nbsp;2.1: This figure is embedded in the quarto document
 </figure>
 </div>
 </section>
-<section id="working-with-the-output-format-and-layout" class="level2" data-number="2.8">
-<h2 data-number="2.8" class="anchored" data-anchor-id="working-with-the-output-format-and-layout"><span class="header-section-number">2.8</span> Working with the output format and layout</h2>
+<section id="working-with-the-output-format-and-layout" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="working-with-the-output-format-and-layout"><span class="header-section-number">7.8</span> Working with the output format and layout</h2>
 <p>The section at the top of the document - between the two sets of three dotted lines (—) is the YAML section. YAML is metadata for the document, and describe basic properties like output format (e.g.&nbsp;pdf, html or docx), the title of the document and other features. If you want, you can add many options to the YAML section, in order to style and format the document the way you want.</p>
 
 
@@ -1347,8 +1404,8 @@ Figure&nbsp;2.1: This figure is embedded in the quarto document
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="./Getting_Started2_R.html" class="pagination-link" aria-label="What is R?">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is R?</span></span>
+      <a href="./Intro_Quarto.html" class="pagination-link" aria-label="Getting started with Quarto">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Getting started with Quarto</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -1359,4 +1416,4 @@ Figure&nbsp;2.1: This figure is embedded in the quarto document
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ErlendNilsen/PopEcology_NordUni_booklet/edit/main/Using_Quarto2.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/ErlendNilsen/PopEcology_NordUni_booklet/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ErlendNilsen/GettingStartedWithR/edit/main/Using_Quarto2.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/ErlendNilsen/GettingStartedWithR/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

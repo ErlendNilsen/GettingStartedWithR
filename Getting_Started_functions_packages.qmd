@@ -1,0 +1,47 @@
+# Functions and packages
+
+R is a function based language, and we can apply functions on objects. For example, we can ask the maximum value out of the population vector, or ask R to sort the cities alphabetically or in reverse order. Note that we can include arguments within functions to adjust how the functions perform.
+
+```{r}
+
+# First, we generate three vectors, containing the names of cities (characters), the human population size, and the municipality size (sq km). 
+
+cities <- c('Oslo', 'Trondheim', 'Levanger', 'Steinkjer', 'Alta')
+population <- c(724290, 216518, 20732, 24064, 8715)
+size <- c(454, 526, 645, 2122, 3849)
+
+max(population)
+
+sort(cities)
+  
+sort(cities, decreasing = TRUE)
+
+```
+
+You can learn about each function by writing a '?' in front of it. This will show the required information in the 'help' pane of Rstudio. Please check out a few.
+
+```{r}
+
+?sum
+
+?data.frame
+  
+```
+
+Base R comes with a lot of useful default functions for data management, mathematics, graphics, and some basic statistics. Although those are extremely useful already, sometimes one needs some functions that do not come by default. In most cases, functions comes as a collection withing a so called 'package'. Packages are typically designed for a specifc type or operation/analyses. For example, the glmmTMB package [@glmmTMB] is designed for a rather advanced type of regression analyzes (i.e. mixed effetcs models), the sjPlot package [@sjPlot] was designed for making simple but good looking regression based graphics, or the landscapemetrics package [@landscapemetrics] package was made to facilitate quantifying patterns in landscapes. Note that there are nowadays an enormous amount of packages available, and finding the right tools among all these might be a bit of a challenge. However, when reading up literature about your focal topic, it will soon become clear which packages are the workhorses in your field.
+
+For installing packages, one can do that manually by clicking the install icon in the package pane (same as help/plot pane) and searching for the desired package. We will now install the 'openxlsx' package [@openxlsx]. This package is useful to export data as excel files and does not come by default when installing R. We can use the following code to install it:
+
+```{r}
+
+install.packages('openxlsx', repos =  "https://cloud.r-project.org")
+
+```
+
+One needs to install a package only once on a machine, but before you can use it in an R session, you need to load it, This you can do with the 'library' function.
+
+```{r}
+
+library(openxlsx)
+
+```

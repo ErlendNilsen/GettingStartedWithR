@@ -1,0 +1,50 @@
+# Saving and importing data
+
+Importing data correctly is often a major hurdle when working with R, especially with more complicated datasets and types. Lets first save our sitydat daatset as a txt file and reload it. After that, we repeat this exercise but export and import data in excel format.
+
+We save our dataset as a tab delimted txt file in our working directory as follows:
+
+```{r}
+
+# First, we generate three vectors, containing the names of cities (characters), the human population size, and the municipality size (sq km). 
+
+cities <- c('Oslo', 'Trondheim', 'Levanger', 'Steinkjer', 'Alta')
+population <- c(724290, 216518, 20732, 24064, 8715)
+size <- c(454, 526, 645, 2122, 3849)
+
+# ... and print the vectors
+cities
+population
+size
+
+# we can use the data.frame() function to 'glue' the vector together in as a data frame object we call 'citydat'
+
+citydat <- data.frame(cities, population, size)
+
+write.table(citydat, 'citydat.txt', sep = '\t')
+
+```
+
+In your working directory, you will now find a txt file containing the citydat dataset. You can read that data again in R using the read.table() function. To avoid confusion, we give this uploaded dataset a different name.
+
+```{r}
+
+citydat_uploaded <- read.table('citydat.txt', sep = '\t', dec = '.')
+
+```
+
+Since Microsoft excel is still an often used medium for data entry among students, it is useful to be able to export data as excel files as well as import it:
+
+```{r}
+library(openxlsx)
+write.xlsx(citydat, 'citydat.xlsx')
+
+```
+
+Verify that the data is now as an Excel file in your working directory and
+
+```{r}
+
+citydat_uploaded2 <- read.xlsx('citydat.xlsx')
+
+```
