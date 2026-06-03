@@ -6,12 +6,22 @@ A project in RStudio is associated with a specific working directory. For the pu
 
 - In the upper right corner in RStudio, you can click on the icon "Project (None)":
 
-![](images/Skjermbilde 2026-06-02 131031.png){width="76"}
+![](images/Skjermbilde%202026-06-02%20131031.png){fig-align="center" width="76"}
 
 - Alternatively, you can use the file menu: File -\> New Project
 
 In either case, you will be prompted to the following menu:
 
-![](images/Skjermbilde 2026-06-02 131338.png){width="309"}
+![](images/Skjermbilde%202026-06-02%20131338.png){fig-align="center" width="309"}
 
 For the purpose of this course, you should normally choose one of the upper two options. If you want to create a new directory ("folder"), you should choose the upper one. If you already have a directory you should choose the second option. For those of you that are using a version control system like Git (and GitHub), you should choose the last one.
+
+Once you have made your selection, you will be asked to select what type of project you want to initiate. In most cases, you simply select "New project", and decide a name for your project (e.g. "GettingStartedR"). When this is done, your new project will open. On first sight, RStudio looks just like it did before. However, in the upper right corner your project name will now be visible.
+
+One nice benefit with working with projects in RStudio is that you always locate the correct working directory, and thus have access to your files and other resources. There are some other more advanced benefits of working with projects as well, but we will not cover them here.
+
+After closing RStudio, you have several ways to open your project:
+
+- Locate your project (e.g. "GettingStartedR.Rproj") in Windows explorer, and double-click just like you do to open any application. RStudio will then open, with your project active. You are now in the correct workspace, and do not need to bother with locating your workspace.
+
+- Open RStudio and either go File -\> Open project, and locate your project. Or, you could click on the project icon in the upper right corner and select Open project. Locate your project from the file menu, and click on the project file.
